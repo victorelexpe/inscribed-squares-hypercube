@@ -41,6 +41,28 @@ If a Hamiltonian cycle \(C\) of \(Q_n\), \(n \ge 2\), is invariant under the com
 
 **Lemma 3b (translations).** More generally, if a Hamiltonian cycle is invariant under \(v \mapsto v \oplus m\) with \(|m| \ge 2\), the translation acts as a half-turn. The same argument as Lemma 3 applies: an edge \(\{v, v \oplus m\}\) needs \(|m| = 1\). Hence \(|m|\) must be even, and by Lemma 2, \(|m| \ge 4\). For odd \(n\) the natural candidate is the complement of all but one coordinate (\(|m| = n - 1\)).
 
+### Theorem S (from n to n + 3)
+
+A **base pair** in \(Q_n\) is \((C, D, W_1, W_2, W_3)\) where \(C, D\) are edge-disjoint square-free Hamiltonian cycles of \(Q_n\) and \(W_1, W_2, W_3\) are pairwise vertex-disjoint 8-cycles \(w_0 w_1 \dots w_7\) whose edges alternate: \(w_0w_1, w_2w_3, w_4w_5, w_6w_7 \in C\) and \(w_1w_2, w_3w_4, w_5w_6, w_7w_0 \in D\).
+
+**Theorem.** If \(Q_n\) has a base pair, so does \(Q_{n+3}\). Hence, if \(Q_8\), \(Q_9\) and \(Q_{10}\) have base pairs, then \(Q_n\) has a square-free Hamiltonian cycle for **every** \(n \ge 8\).
+
+*Proof.* Write \(Q_{n+3} = Q_n \times Q_3\), with copies \(Q_n \times \{g\}\), and fix a Gray cycle \(g_0, \dots, g_7\) of \(Q_3\). Consecutive \(g_k\) differ in one bit, and \(k\) and \(|g_k|\) have the same parity. Let \(C_k = C\) for even k and \(C_k = D\) for odd k. With \(W_1 = w_0\dots w_7\), put \(y_k = w_{k+1}\) (indices mod 8). Then \(y_{k-1}y_k = w_k w_{k+1} \in C_k\), so \(P_k = C_k - y_{k-1}y_k\) is a Hamiltonian path of \(Q_n\) from \(y_{k-1}\) to \(y_k\).
+
+Let \(C'\) be: \(P_0\) in copy \(g_0\), the edge \((y_0,g_0)(y_0,g_1)\), \(P_1\) in copy \(g_1\), and so on up to \(P_7\) and the edge \((y_7,g_7)(y_7,g_0)\). It is a Hamiltonian cycle of \(Q_{n+3}\). A 2-face of \(Q_{n+3}\) is spanned by two directions, and there are three cases:
+
+1. **Both directions in \(Q_n\).** The face lies in one copy, where \(C'\) is contained in \(C_k\), which is square-free.
+2. **One direction e in \(Q_n\), one direction i in \(Q_3\).** The face is \(\{u, u\oplus e\} \times \{g, g \oplus i\}\).
+   - Its first opposite pair is the edge \(\{u, u \oplus e\}\) in copies \(g\) and \(g \oplus i\). These copies have different parity, so one part of \(C'\) is contained in \(C\) and the other in \(D\), and \(C \cap D = \emptyset\).
+   - Its second pair is two crossing edges between \(g\) and \(g \oplus i\). But \(C'\) has at most one crossing edge between any two copies.
+3. **Both directions in \(Q_3\).** The opposite pairs are two crossing edges at the same vertex \(u\) of \(Q_n\). The crossings of \(C'\) are at \(y_0, \dots, y_7\), which are distinct, so there is at most one per vertex.
+
+So \(C'\) is square-free. \(D'\) is built in the same way with the roles of \(C\) and \(D\) swapped, using \(W_2\) and \(z_k = W_2[k]\) (then \(z_{k-1}z_k \in D\) for even k). It is square-free by the same argument. \(C'\) and \(D'\) are edge-disjoint: inside each copy one is contained in \(C\) and the other in \(D\), and their crossings are at the vertices of \(W_1\) and \(W_2\), which are disjoint.
+
+Finally, the copies of \(W_3\) in \(g_0, g_1, g_2\) are three vertex-disjoint 8-cycles alternating between \(C'\) and \(D'\); in odd copies, start the labelling one step later. None of their edges was removed, because \(W_3\) is disjoint from \(W_1\) and \(W_2\). ∎
+
+**Implementation and test.** `construct.py` builds the new base pair and re-verifies everything. `tests/test_construction.py` takes a base pair of \(Q_6\) whose cycles do have squares (no other kind exists in \(Q_6\)), lifts it to \(Q_9\), and checks that every inscribed square of \(C'\) and \(D'\) lies inside a single copy. Cases 2 and 3 of the proof say exactly this.
+
 ## Observed (computer)
 
 Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one automorphism, with `python symmetric_search.py --n 8 --aut <spec>`:
@@ -70,10 +92,14 @@ and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
 
 ## Plan
 
-1. **Half-turn symmetric cycles for n = 9, 10, 11.** Use the complement for even n, and the translation by \(m = 011\dots1\) for odd n (Corollary 3a). If such cycles exist, compare the blocks \(S\) across n and look for a rule that builds \(S_{n+1}\) from \(S_n\).
+1. **Base pairs for n = 8, 9, 10** (this proves every n ≥ 8 by Theorem S):
    ```bash
-   python symmetric_search.py --n 10 --aut complement --time_limit 3600
-   python symmetric_search.py --n 9 --aut xor:011111111 --time_limit 3600
+   python pair_search.py counterexamples/Q8_square_free_hamiltonian_cycle.json --time_limit 7200
+   python pair_search.py counterexamples/Q9_square_free_hamiltonian_cycle.json --time_limit 7200
+   python pair_search.py counterexamples/Q10_square_free_hamiltonian_cycle.json --time_limit 7200
    ```
-2. **Other involutions** for n = 9, 10, for example a transposition of two coordinates combined with the complement: `--aut perm:1,0,2,3,4,5,6,7,8:111111111`.
-3. **Use Lemma 1 as the induction step.** To go from n to n + 1 it suffices to find two square-free path covers of \(Q_n\) satisfying (b) and (c) that join into one cycle. The target is a family of such pairs, built from the cycle of \(Q_n\) and an automorphism, whose correctness can be checked by hand.
+   If a search fails for one cycle C, try another square-free cycle of the same dimension (e.g. from `data/` or a new `cnf_search.py` run).
+2. **Check and lift** each base pair:
+   ```bash
+   python construct.py results/base_pair_Q8.json --up-to 17
+   ```

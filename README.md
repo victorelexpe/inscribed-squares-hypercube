@@ -42,6 +42,7 @@ python sat_search.py --n 7 --depth 10 --shard 0/1     # independent CP-SAT check
 | `cnf_search.py` | SAT search with lazy connectivity cuts, cube-and-conquer, DRAT certificates |
 | `sat_search.py` | CP-SAT search: existence, minimum number of squares, cube-and-conquer |
 | `symmetric_search.py` | Search for square-free cycles invariant under a chosen automorphism |
+| `pair_search.py`, `construct.py` | Base pairs and construction S (from n to n + 3), towards every n ≥ 8 |
 | `counterexamples/` | The Q_8, Q_9 and Q_10 cycles and the standalone verifier |
 | `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; half-turn symmetric square-free cycles of Q_8, Q_9 |
 | `paper/` | Note (LaTeX + PDF) |
