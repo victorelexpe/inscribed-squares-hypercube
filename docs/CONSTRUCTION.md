@@ -53,6 +53,13 @@ Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one autom
 | XOR with a weight-1 or weight-2 vector | none, as proved in Lemma 2 (also checked by the tests for n = 5..8) |
 | swap the two halves of the coordinates | no answer after 40 s |
 
+| n | Half-turn symmetry | Result |
+|---|---|---|
+| 8 | complement | **exists** (2–3 s), [`data/Q8_antipodal_square_free_cycle.json`](../data/Q8_antipodal_square_free_cycle.json) |
+| 9 | complement | impossible (Corollary 3a) |
+| 9 | XOR with \(011111111\) | **exists** (15 s, 56 cuts), [`data/Q9_halfturn_square_free_cycle.json`](../data/Q9_halfturn_square_free_cycle.json) |
+| 10 | complement | running |
+
 The antipodal \(Q_8\) cycle, starting at 0, is \(S\,S\) with
 
 ```

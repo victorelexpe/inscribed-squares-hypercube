@@ -43,7 +43,7 @@ python sat_search.py --n 7 --depth 10 --shard 0/1     # independent CP-SAT check
 | `sat_search.py` | CP-SAT search: existence, minimum number of squares, cube-and-conquer |
 | `symmetric_search.py` | Search for square-free cycles invariant under a chosen automorphism |
 | `counterexamples/` | The Q_8, Q_9 and Q_10 cycles and the standalone verifier |
-| `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; an antipodal square-free cycle of Q_8 |
+| `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; half-turn symmetric square-free cycles of Q_8, Q_9 |
 | `paper/` | Note (LaTeX + PDF) |
 | `tests/` | pytest suite |
 | `docs/` | [Results](docs/RESULTS.md) · [Certificates](docs/CERTIFICATES.md) · [Towards every n ≥ 8](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |

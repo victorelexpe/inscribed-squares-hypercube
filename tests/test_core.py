@@ -165,3 +165,11 @@ def test_no_invariance_under_small_translations(n):
     for mask in (0b1, 0b11):
         out = ss.search(n, list(range(n)), mask, time_limit=60)
         assert out["status"] == "UNSAT"
+
+
+def test_halfturn_q9_cycle():
+    data = json.load(open(os.path.join(ROOT, "data", "Q9_halfturn_square_free_cycle.json")))
+    cyc = data["cycle"]
+    assert is_hamiltonian_cycle(cyc, 9) and count_inscribed_squares(cyc, 9) == 0
+    N = len(cyc)
+    assert all(cyc[(i + N // 2) % N] == cyc[i] ^ 0b011111111 for i in range(N))
