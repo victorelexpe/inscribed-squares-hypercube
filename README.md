@@ -41,10 +41,11 @@ python sat_search.py --n 7 --depth 10 --shard 0/1     # independent CP-SAT check
 | `verifier.py` | Exact checker for Hamiltonian cycles and inscribed squares |
 | `cnf_search.py` | SAT search with lazy connectivity cuts, cube-and-conquer, DRAT certificates |
 | `sat_search.py` | CP-SAT search: existence, minimum number of squares, cube-and-conquer |
+| `symmetric_search.py` | Search for square-free cycles invariant under a chosen automorphism |
 | `counterexamples/` | The Q_8, Q_9 and Q_10 cycles and the standalone verifier |
-| `data/` | Square-free 2-factors of Q_8, Q_9, Q_10 |
+| `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; an antipodal square-free cycle of Q_8 |
 | `paper/` | Note (LaTeX + PDF) |
 | `tests/` | pytest suite |
-| `docs/` | [Results](docs/RESULTS.md) · [Certificates](docs/CERTIFICATES.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |
+| `docs/` | [Results](docs/RESULTS.md) · [Certificates](docs/CERTIFICATES.md) · [Towards every n ≥ 8](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |
 
 The exploratory work (heuristic search, LLM agents for lemmas) lives in [hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares).

@@ -19,8 +19,10 @@ Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 - [x] n = 9 by `cnf_search.py` (113 s)
 - [x] n = 10 by `cnf_search.py` (148 s)
 - [ ] n = 11, 12 by `cnf_search.py`
-- [ ] Look for a general construction, e.g. combining copies of the Q_8 cycle along new dimensions
-- [ ] Prove the construction works for all n
+- [x] Splitting lemma, no-naive-doubling corollary, small-translation and antipodal lemmas (proved, [CONSTRUCTION.md](CONSTRUCTION.md))
+- [x] Antipodal square-free cycle of Q_8 (sequence S S)
+- [ ] Antipodal / symmetric cycles for n = 9, 10, 11 (`symmetric_search.py`)
+- [ ] A general construction and its proof
 
 ## 3. Data
 

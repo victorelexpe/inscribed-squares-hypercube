@@ -132,3 +132,36 @@ def test_prefix_split_covers_every_cycle(n, depth):
 def test_split_solves_known_cases(n, depth):
     for p in sat_search.enumerate_prefixes(n, depth):
         assert sat_search.solve(n, 30, 2, "hard", False, prefix=p)[0] == "INFEASIBLE"
+
+
+def test_symmetric_search_respects_the_automorphism():
+    """Without square clauses, a complement-invariant Hamiltonian cycle of Q_4 is found and is invariant."""
+    pytest.importorskip("pysat")
+    import symmetric_search as ss
+
+    perm, mask = ss.parse_automorphism("complement", 4)
+    out = ss.search(4, perm, mask, time_limit=60, squares=False)
+    assert out["status"] == "SAT"
+    cyc = out["cycle"]
+    assert is_hamiltonian_cycle(cyc, 4)
+    edges = {frozenset((cyc[i], cyc[(i + 1) % 16])) for i in range(16)}
+    assert {frozenset(ss.apply(perm, mask, v) for v in e) for e in edges} == edges
+
+
+def test_antipodal_q8_cycle():
+    data = json.load(open(os.path.join(ROOT, "data", "Q8_antipodal_square_free_cycle.json")))
+    cyc = data["cycle"]
+    assert is_hamiltonian_cycle(cyc, 8) and count_inscribed_squares(cyc, 8) == 0
+    N = len(cyc)
+    assert all(cyc[(i + N // 2) % N] == cyc[i] ^ 0xFF for i in range(N))  # complement = rotation by half
+
+
+@pytest.mark.parametrize("n", [5, 6, 7, 8])
+def test_no_invariance_under_small_translations(n):
+    """Lemma 2: no square-free Hamiltonian cycle is invariant under XOR with a vector of weight 1 or 2."""
+    pytest.importorskip("pysat")
+    import symmetric_search as ss
+
+    for mask in (0b1, 0b11):
+        out = ss.search(n, list(range(n)), mask, time_limit=60)
+        assert out["status"] == "UNSAT"
