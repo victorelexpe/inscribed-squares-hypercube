@@ -1,0 +1,81 @@
+# Results
+
+All results from 2026-11-26, computed on a MacBook Pro (M1 Pro); see [CERTIFICATES.md](CERTIFICATES.md) for versions and file hashes.
+
+## Definitions
+
+A 2-face of \(Q_n\) is a 4-cycle \(v,\ v\oplus 2^i,\ v\oplus 2^i\oplus 2^j,\ v\oplus 2^j\). Its edges form two pairs of opposite edges. A subgraph has an **inscribed square** if it contains both edges of one opposite pair. Whether the cycle traverses them in the same or opposite direction does not matter (the paper's "straight" and "twisted" squares).
+
+## n = 8: counterexample
+
+A square-free Hamiltonian cycle of \(Q_8\), starting at vertex 0, given by its dimension sequence (the k-th vertex is the previous one with bit \(t_k\) flipped):
+
+```
+0237214012705143503423047046042542372302712072162712652160167031
+0365367267051462042652452732742753423470476216205645620513512612
+0534152357213215612302640347507512514653657124150460415314713716
+0165472502634234752701241574621620365367167031631731061041651461
+```
+
+- **Found by** `cnf_search.py --n 8` (CaDiCaL via PySAT): 56 connectivity cuts, 54 s.
+- **Edges per dimension:** 30, 38, 40, 28, 30, 30, 32, 28. All are below the paper's bound \(2^{n-2} = 64\), and every dimension satisfies the parity-balance theorem.
+- **Verified** by `counterexamples/independent_check.py`, which uses only the Python standard library. It checks all 1792 faces of \(Q_8\), and all 32 640 pairs of cycle edges against the literal definition.
+
+## n = 9: counterexample
+
+A square-free Hamiltonian cycle of \(Q_9\), starting at vertex 0:
+
+```
+0531726541248605602847634138736205218723068405436723423165714718
+0720357305816572153156230481267362163863580521821701861832837435
+0684185624106456238632736027381357358753183061462843645135123067
+8576836170145027135638204362472645682041047048041756752152463568
+0576170314874837647237427461701648201581734035235435182785437407
+4874520634734561372540685623865807437453826487481476286542143764
+0134734625705763853245125402784538620674367125613520610735738426
+4870182184584685345103560865862104107347581035681038605618014351
+```
+
+- **Found by** `cnf_search.py --n 9`: 39 connectivity cuts, 113 s.
+- **Edges per dimension:** 48, 54, 50, 64, 62, 60, 62, 56, 56. Parity balance holds in every dimension.
+- **Verified** by `counterexamples/independent_check.py`: all 4608 faces, all 130 816 pairs of cycle edges.
+
+## n = 10: counterexample
+
+A square-free Hamiltonian cycle of \(Q_{10}\) is in `counterexamples/Q10_square_free_hamiltonian_cycle.json` (1024 vertices).
+
+- **Found by** `cnf_search.py --n 10`: 50 connectivity cuts, 148 s.
+- **Edges per dimension:** 98, 98, 96, 104, 100, 104, 104, 100, 106, 114. Parity balance holds in every dimension.
+- **Verified** by `counterexamples/independent_check.py`: all 11 520 faces, all 523 776 pairs of cycle edges.
+
+## n ≤ 7: the conjecture holds, for a stronger reason
+
+A **2-factor** is a set of disjoint cycles covering all vertices (every vertex has degree 2). For \(2 \le n \le 7\), **no 2-factor of \(Q_n\) is square-free**, so connectivity of the cycle is not even needed.
+
+| n | Evidence |
+|---|---|
+| 2 | The only 2-factor of \(Q_2\) is \(Q_2\) itself, which is a 2-face |
+| 3–7 | kissat DRAT proofs **verified by drat-trim**, with no symmetry breaking (n = 7: 95 s, 356 MB). Cross-checked with CP-SAT without symmetry breaking. Hashes and environment: [CERTIFICATES.md](CERTIFICATES.md) |
+
+An independent check with Hamiltonicity encoded directly (CP-SAT `AddCircuit`, cube-and-conquer at depth 10) also gives all 3059 subproblems of \(Q_7\) INFEASIBLE: 274 s of solver time, hardest subproblem 3.3 s.
+
+## 2-factors for n ≥ 8
+
+Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Explicit examples are in [`data/`](../data); check them with `counterexamples/independent_check.py`. This explains why n = 8 is the threshold: from there on, square-freeness can only fail because of connectivity, and the counterexamples for n = 8, 9, 10 show that it does not.
+
+## Minimum number of inscribed squares
+
+Over all Hamiltonian cycles of \(Q_n\):
+
+| n | Gray code | Best found | Exact |
+|---|---|---|---|
+| 3 | 6 | 6 | 6 |
+| 4 | 18 | 12 | 12 |
+| 5 | 50 | 16 | ≥ 13 |
+| 6 | 130 | 19 | — |
+| 7 | 322 | 35 | ≥ 1 |
+| 8 | — | 0 | 0 |
+| 9 | — | 0 | 0 |
+| 10 | — | 0 | 0 |
+
+Exact values come from `sat_search.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 the lower bound is CP-SAT's after 2 minutes.

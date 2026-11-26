@@ -1,0 +1,5 @@
+ortools>=9.8        # CP-SAT model (sat_search.py)
+python-sat>=1.8.dev0  # SAT search with lazy cuts (cnf_search.py)
+pytest>=8.0
+# Certificates also need kissat (brew install kissat) and drat-trim
+# (https://github.com/marijnheule/drat-trim)

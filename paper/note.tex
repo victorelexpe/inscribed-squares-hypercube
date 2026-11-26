@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{observation}{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{The inscribed squares conjecture for Hamiltonian cycles\\ of the hypercube fails in dimensions~8, 9 and~10}
+\author{Victor Hasim Elexpe Ahamri\\ \small\texttt{https://github.com/victorelexpe/inscribed-squares-hypercube}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We give Hamiltonian cycles of $Q_8$, $Q_9$ and $Q_{10}$ with no inscribed square, so the conjecture is false. We also show that, for $2 \le n \le 7$, $Q_n$ has no square-free $2$-factor at all, which is stronger than the conjecture in those dimensions. For $3 \le n \le 7$ this is certified by DRAT proofs checked with \texttt{drat-trim}, without any symmetry-breaking assumption. In contrast, square-free $2$-factors exist for $n = 8, 9, 10$.
+\end{abstract}
+
+\section{Introduction}
+
+The vertices of $Q_n$ are the integers $0,\dots,2^n-1$, two of them adjacent when their binary expansions differ in exactly one bit. A $2$-face of $Q_n$ is a $4$-cycle $v,\ v\oplus 2^i,\ v\oplus 2^i\oplus 2^j,\ v\oplus 2^j$ with $i \ne j$. Its edges form two pairs of \emph{opposite} edges.
+
+\begin{definition}
+A subgraph $H \subseteq Q_n$ \emph{contains an inscribed square} if it contains both edges of an opposite pair of some $2$-face. Otherwise $H$ is \emph{square-free}.
+\end{definition}
+
+\begin{conjecture}[Sagols and Morales-Luna {\cite[Conj.~5.1]{SML}}]
+For every $n \ge 2$, no Hamiltonian cycle of $Q_n$ is square-free.
+\end{conjecture}
+
+The conjecture was proved in \cite{SML} for $n \le 7$, together with the parity-balance theorem for $i$-th dimension edges and the fact that a cycle with more than $2^{n-2}$ edges in one dimension has an inscribed square.
+
+\begin{theorem}\label{thm:counterexample}
+$Q_8$, $Q_9$ and $Q_{10}$ have square-free Hamiltonian cycles. Hence the conjecture is false.
+\end{theorem}
+
+\begin{theorem}\label{thm:twofactors}
+For $2 \le n \le 7$, every $2$-factor of $Q_n$ contains an inscribed square.
+\end{theorem}
+
+\begin{observation}
+$Q_n$ has square-free $2$-factors for $n = 8, 9, 10$, with $6$, $4$ and $7$ cycles respectively (explicit examples in the repository, \texttt{data/}).
+\end{observation}
+
+Theorem~\ref{thm:twofactors} confirms the cases $n\le 7$ of \cite{SML} by an independent method, with machine-checkable certificates; we have not checked the proof given in \cite{SML}. Together with the observation, it shows that connectivity of the cycle is irrelevant up to $n = 7$ and becomes essential from $n = 8$ on. This is exactly where the conjecture breaks.
+
+\section{The counterexamples}
+
+We describe a Hamiltonian cycle of $Q_8$ by its start vertex $0$ and its \emph{transition sequence} $t_1 t_2 \dots t_{256}$. The $k$-th vertex is $v_k = v_{k-1} \oplus 2^{t_k}$. The cycle is:
+
+\begin{center}
+\small\ttfamily
+0237214012705143503423047046042542372302712072162712652160167031\\
+0365367267051462042652452732742753423470476216205645620513512612\\
+0534152357213215612302640347507512514653657124150460415314713716\\
+0165472502634234752701241574621620365367167031631731061041651461
+\end{center}
+
+The sequence returns to $0$ after $256$ steps and visits every vertex exactly once. The number of edges in dimensions $0,\dots,7$ is $30, 38, 40, 28, 30, 30, 32, 28$. Every dimension satisfies the parity balance of \cite{SML}, and all counts are below the bound $2^{n-2} = 64$.
+
+For $Q_9$, again starting at vertex $0$:
+
+\begin{center}
+\small\ttfamily
+0531726541248605602847634138736205218723068405436723423165714718\\
+0720357305816572153156230481267362163863580521821701861832837435\\
+0684185624106456238632736027381357358753183061462843645135123067\\
+8576836170145027135638204362472645682041047048041756752152463568\\
+0576170314874837647237427461701648201581734035235435182785437407\\
+4874520634734561372540685623865807437453826487481476286542143764\\
+0134734625705763853245125402784538620674367125613520610735738426\\
+4870182184584685345103560865862104107347581035681038605618014351
+\end{center}
+
+Its numbers of edges in dimensions $0,\dots,8$ are $48, 54, 50, 64, 62, 60, 62, 56, 56$, and it also satisfies the parity balance in every dimension.
+
+The cycle for $Q_{10}$ ($1024$ steps) is given only in the repository, file \path{counterexamples/Q10_square_free_hamiltonian_cycle.json} (SHA-256 \texttt{34e095f8\dots aa2}). Its numbers of edges per dimension are $98, 98, 96, 104, 100, 104, 104, 100, 106, 114$, and the parity balance holds in every dimension.
+
+\paragraph{Verification.} The vertex lists are in the repository, in the directory \path{counterexamples/} (one JSON file per dimension). The standalone script \path{counterexamples/independent_check.py}, which uses only the Python standard library, checks that each is a Hamiltonian cycle. It then checks square-freeness in two independent ways: (A) for each two-face ($1792$, $4608$ and $11\,520$ in $Q_8$, $Q_9$, $Q_{10}$), at most one edge of each opposite pair is used; (B) no pair of cycle edges ($32\,640$, $130\,816$ and $523\,776$ pairs) consists of two disjoint edges whose four endpoints span a $4$-cycle. Both checks pass for all three cycles.
+
+\section{Method}
+
+Each edge of $Q_n$ is a Boolean variable. The CNF formula $F_n$ requires that (i) every vertex has degree exactly $2$, i.e.\ at least $2$ and at most $2$ of its $n$ edges are chosen, and (ii) for every $2$-face, at most one edge of each opposite pair is chosen. Solutions of $F_n$ are exactly the square-free $2$-factors of $Q_n$.
+
+To search for Hamiltonian cycles we add connectivity lazily, as in subtour elimination. When the SAT solver returns a $2$-factor with several cycles, for each cycle with vertex set $S$ we add the clause ``some edge between $S$ and $V \setminus S$ is chosen''. Every Hamiltonian cycle satisfies all such clauses. For $n = 8$, with the symmetry-breaking units ``vertex $0$ uses edges $\{0,1\}$ and $\{0,2\}$'', CaDiCaL~\cite{cadical} (via PySAT~\cite{pysat}) found the cycle above after $56$ cuts in $54$\,s on a laptop; for $n = 9$ and $n = 10$ it needed $39$ cuts in $113$\,s and $50$ cuts in $148$\,s.
+
+For Theorem~\ref{thm:twofactors}, $F_n$ is already unsatisfiable without any cut. For $3 \le n \le 7$ we gave $F_n$ \emph{without} symmetry-breaking units to kissat~\cite{kissat}, which reported UNSAT and produced DRAT proofs; all were verified by \texttt{drat-trim}~\cite{dratt} (Table~\ref{tab:cert}). The certificates therefore depend only on the correctness of the formulas $F_n$, which are short to generate; \texttt{cnf\_search.py --check} compares a file with the encoding, and the SHA-256 hashes of the files are listed in the repository. As an independent cross-check, CP-SAT without symmetry breaking also reports unsatisfiability for $3 \le n \le 7$. For $n = 2$ the only $2$-factor is $Q_2$ itself, a $2$-face.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr}
+$n$ & clauses of $F_n$ & kissat time & DRAT proof \\ \hline
+3 & 44 & $<0.1$\,s & $<0.1$\,MB \\
+4 & 176 & $<0.1$\,s & $<0.1$\,MB \\
+5 & 640 & $<0.1$\,s & $<0.1$\,MB \\
+6 & 2144 & $<0.1$\,s & $0.1$\,MB \\
+7 & 6720 & $95$\,s & $356$\,MB \\
+\end{tabular}
+\caption{Certificates for Theorem~\ref{thm:twofactors}, without symmetry breaking. All verified by \texttt{drat-trim}.}
+\label{tab:cert}
+\end{table}
+
+\paragraph{Reproducibility.} Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15, kissat 4.0.4 and \texttt{drat-trim} at commit \texttt{2e3b2dc}. Code, data and file hashes are in the repository; the certificate files are archived with the release.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item Does $Q_n$ have a square-free Hamiltonian cycle for every $n \ge 11$? A construction that builds a cycle for $Q_{n+1}$ from one for $Q_n$ would settle this.
+\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$? For $n = 3, 4$ the exact values are $6$ and $12$. Heuristic search gives the upper bounds $16, 19$ for $n = 5, 6$, and for $n = 7$ the answer is at least $1$ by Theorem~\ref{thm:twofactors}.
+\end{enumerate}
+
+\paragraph{Acknowledgements.} The search code was written with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.
+
+\begin{thebibliography}{9}
+\bibitem{SML} F.~Sagols and G.~Morales-Luna, \emph{Parity balance of the $i$-th dimension edges in Hamiltonian cycles of the hypercube}, arXiv:1009.3304.
+\bibitem{kissat} A.~Biere, K.~Fazekas, M.~Fleury, M.~Heisinger, \emph{CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020}, Proc.\ SAT Competition 2020.
+\bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, \emph{CaDiCaL 2.0}, CAV 2024.
+\bibitem{pysat} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, \emph{PySAT: A Python toolkit for prototyping with SAT oracles}, SAT 2018.
+\bibitem{dratt} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt Jr., \emph{DRAT-trim: Efficient checking and trimming using expressive clausal proofs}, SAT 2014.
+\end{thebibliography}
+\end{document}

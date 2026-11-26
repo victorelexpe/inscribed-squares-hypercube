@@ -1,0 +1,34 @@
+# Roadmap
+
+## Done (2026-11-26)
+
+- [x] **n ≤ 7 certified.** No 2-factor of \(Q_n\) is square-free; for n = 7, DRAT proof verified by drat-trim, with no symmetry breaking.
+- [x] **Counterexamples for n = 8, 9, 10.** Square-free Hamiltonian cycles, independently verified.
+- [x] Draft note in `paper/`.
+
+## 1. Publish
+
+- [ ] External check of the counterexample and of the definition used
+- [ ] Contact the authors of arXiv:1009.3304
+- [ ] Submit the note to arXiv (math.CO); attach the certificate files to a GitHub release
+
+## 2. Every n ≥ 11
+
+Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
+
+- [x] n = 9 by `cnf_search.py` (113 s)
+- [x] n = 10 by `cnf_search.py` (148 s)
+- [ ] n = 11, 12 by `cnf_search.py`
+- [ ] Look for a general construction, e.g. combining copies of the Q_8 cycle along new dimensions
+- [ ] Prove the construction works for all n
+
+## 3. Data
+
+- [ ] Exact minimum number of inscribed squares for n = 5, 6, 7 (known: 6, 12 for n = 3, 4)
+- [ ] Count square-free Hamiltonian cycles of \(Q_8\) up to symmetry
+- [ ] Publish the sequences (OEIS)
+
+## 4. Explain the threshold
+
+- [ ] A human-readable proof that \(Q_n\) has no square-free 2-factor for n ≤ 7 (the SAT solver finds this quickly, which suggests a short local argument)
+- [ ] AI-assisted search for lemmas and constructions (exploratory tools in [hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares))
