@@ -35,6 +35,12 @@ If a Hamiltonian cycle \(C\) of \(Q_n\), \(n \ge 2\), is invariant under the com
 
 *Proof.* The complement induces an involutive symmetry of the cycle: either a rotation by half or a reflection. For an even cycle, a reflection fixes two vertices or swaps the ends of two edges. The complement fixes no vertex, and it swaps the ends of an edge \(\{v, \bar v\}\) only if \(v \sim \bar v\), i.e. \(n = 1\). ∎
 
+**Corollary 3a (odd n).** For odd \(n\), no Hamiltonian cycle of \(Q_n\) is invariant under the complement.
+
+*Proof.* Along the cycle the parity of the Hamming weight alternates, so a half-turn, \(2^{n-1}\) steps with \(2^{n-1}\) even, preserves it. For odd \(n\) the complement changes it, since \(w \mapsto n - w\). This contradicts Lemma 3. ∎
+
+**Lemma 3b (translations).** More generally, if a Hamiltonian cycle is invariant under \(v \mapsto v \oplus m\) with \(|m| \ge 2\), the translation acts as a half-turn. The same argument as Lemma 3 applies: an edge \(\{v, v \oplus m\}\) needs \(|m| = 1\). Hence \(|m|\) must be even, and by Lemma 2, \(|m| \ge 4\). For odd \(n\) the natural candidate is the complement of all but one coordinate (\(|m| = n - 1\)).
+
 ## Observed (computer)
 
 Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one automorphism, with `python symmetric_search.py --n 8 --aut <spec>`:
@@ -57,10 +63,10 @@ and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
 
 ## Plan
 
-1. **Antipodal cycles for n = 9, 10, 11.** If they exist, compare the blocks \(S\) across n and look for a rule that builds \(S_{n+1}\) from \(S_n\).
+1. **Half-turn symmetric cycles for n = 9, 10, 11.** Use the complement for even n, and the translation by \(m = 011\dots1\) for odd n (Corollary 3a). If such cycles exist, compare the blocks \(S\) across n and look for a rule that builds \(S_{n+1}\) from \(S_n\).
    ```bash
-   python symmetric_search.py --n 9 --aut complement --time_limit 3600
    python symmetric_search.py --n 10 --aut complement --time_limit 3600
+   python symmetric_search.py --n 9 --aut xor:011111111 --time_limit 3600
    ```
 2. **Other involutions** for n = 9, 10, for example a transposition of two coordinates combined with the complement: `--aut perm:1,0,2,3,4,5,6,7,8:111111111`.
 3. **Use Lemma 1 as the induction step.** To go from n to n + 1 it suffices to find two square-free path covers of \(Q_n\) satisfying (b) and (c) that join into one cycle. The target is a family of such pairs, built from the cycle of \(Q_n\) and an automorphism, whose correctness can be checked by hand.
