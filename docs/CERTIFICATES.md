@@ -9,7 +9,17 @@ python -m hypercube_squares.cnf --n 7 --certify --no-symmetry   # writes results
 shasum -a 256 results/cnf_Q7_nosym.cnf               # compare with the table below
 ```
 
-The formula is deterministic: anyone regenerating it must get the same SHA-256. The proof files are archived with the release.
+The formula is deterministic: anyone regenerating it must get the same SHA-256.
+
+## Download the proofs
+
+The formulas, cuts and DRAT proofs are attached to release [v1.0](https://github.com/victorelexpe/inscribed-squares-hypercube/releases/tag/v1.0) as `certificates.tar.xz` (85 MB, 370 MB unpacked; SHA-256 `e0e28afd15ca59825559ef84bded4fa2f628156ec343705f9031b136dccfc5f4`):
+
+```bash
+curl -LO https://github.com/victorelexpe/inscribed-squares-hypercube/releases/download/v1.0/certificates.tar.xz
+tar -xJf certificates.tar.xz -C results/          # creates results/certificates/
+drat-trim results/certificates/cnf_Q7_nosym.cnf results/certificates/cnf_Q7_nosym.drat
+```
 
 ## Files (SHA-256)
 
