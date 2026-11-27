@@ -8,7 +8,8 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 |---|---|---|
 | 2–7 | **true** | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
 | **8, 9, 10** | **false** | Explicit square-free Hamiltonian cycles in [`counterexamples/`](counterexamples) |
-| ≥ 11 | open | Square-free 2-factors also exist for n = 8, 9, 10 ([`data/`](data)) |
+| ≥ 11, n ≡ 2 (mod 3) | **false** | Theorem S lifts a base pair of Q_8 to every n = 8 + 3k ([construction](docs/CONSTRUCTION.md)); computer-checked up to n = 20 |
+| other n ≥ 11 | open | Needs base pairs for n = 9, 10 |
 
 Note: [`paper/note.pdf`](paper/note.pdf). All numbers: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -18,7 +19,8 @@ No dependencies, standard library only:
 
 ```bash
 python counterexamples/independent_check.py counterexamples/*.json
-python counterexamples/independent_check.py data/*.json      # the square-free 2-factors
+python counterexamples/independent_check.py data/square_free_2factor_*.json   # square-free 2-factors
+python counterexamples/check_base_pair.py data/base_pair_Q8.json             # base pair for Theorem S
 ```
 
 It checks that each cycle is Hamiltonian, then checks every 2-face of the cube, and every pair of cycle edges against the literal definition.

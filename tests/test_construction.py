@@ -65,3 +65,13 @@ def test_lift_structure_and_that_squares_never_cross_copies():
         for (low1, d1), (low2, d2) in squares:
             assert d1 < n and d2 < n
             assert low1 >> n == low2 >> n  # same copy
+
+
+def test_q8_base_pair_lifts_to_q11():
+    import json
+
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    d = json.load(open(os.path.join(root, "data", "base_pair_Q8.json")))
+    construct.check_base_pair(d["n"], d["C"], d["D"], d["walks"])
+    m, C2, D2, W2 = construct.lift(d["n"], d["C"], d["D"], d["walks"])
+    construct.check_base_pair(m, C2, D2, W2)  # square-free, edge-disjoint, walks alternate

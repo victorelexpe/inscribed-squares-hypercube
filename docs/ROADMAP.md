@@ -23,7 +23,9 @@ Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 - [x] Antipodal square-free cycle of Q_8 (sequence S S)
 - [ ] Antipodal / symmetric cycles for n = 9, 10, 11 (`symmetric_search.py`)
 - [x] Construction S with proof: a base pair in Q_n gives one in Q_(n+3) ([CONSTRUCTION.md](CONSTRUCTION.md))
-- [ ] Base pairs for n = 8, 9, 10 (`pair_search.py`) → square-free Hamiltonian cycles for every n ≥ 8
+- [x] Base pair for n = 8 → every n ≡ 2 (mod 3), n ≥ 8
+- [ ] Base pairs for n = 9, 10 → every n ≥ 8
+- [ ] Independent review of the proof of Theorem S
 
 ## 3. Data
 

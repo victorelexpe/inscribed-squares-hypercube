@@ -1,6 +1,6 @@
 # Towards every n ≥ 8
 
-**Goal:** prove that \(Q_n\) has a square-free Hamiltonian cycle for every \(n \ge 8\). Known so far: n = 8, 9, 10, found by computer.
+**Goal:** prove that \(Q_n\) has a square-free Hamiltonian cycle for every \(n \ge 8\). Status: proved for every \(n \ge 8\) with \(n \equiv 2 \pmod 3\) (Theorem S + the Q_8 base pair); explicit cycles for n = 9, 10; base pairs for n = 9, 10 pending.
 
 This page separates what is **proved** (on paper, below) from what is **observed** (by computer, with the command that reproduces it).
 
@@ -89,6 +89,14 @@ S = 0127023572675375241270650634036236406346253673607267254354654054260520475015
 ```
 
 and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
+
+## Base pairs found
+
+| n | Base pair | Consequence (Theorem S) |
+|---|---|---|
+| 8 | **found** (`pair_search.py`, 114 s), [`data/base_pair_Q8.json`](../data/base_pair_Q8.json), checked by `counterexamples/check_base_pair.py` | square-free Hamiltonian cycles for **n = 8, 11, 14, 17, …** (n ≡ 2 mod 3); lifted and verified by computer up to Q_20 |
+| 9 | pending | n ≡ 0 mod 3, n ≥ 9 |
+| 10 | pending | n ≡ 1 mod 3, n ≥ 10 |
 
 ## Plan
 
