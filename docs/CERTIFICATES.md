@@ -5,7 +5,7 @@ DRAT proofs that \(Q_n\) has no square-free 2-factor, for 3 ≤ n ≤ 7. The for
 ## Regenerate and check
 
 ```bash
-python cnf_search.py --n 7 --certify --no-symmetry   # writes results/cnf_Q7_nosym.cnf and .drat, runs drat-trim
+python -m hypercube_squares.cnf --n 7 --certify --no-symmetry   # writes results/cnf_Q7_nosym.cnf and .drat, runs drat-trim
 shasum -a 256 results/cnf_Q7_nosym.cnf               # compare with the table below
 ```
 
@@ -22,17 +22,17 @@ The formula is deterministic: anyone regenerating it must get the same SHA-256. 
 | 7 | 6720 | 95 s | `51e57e09fc29bb7f193f14470796c6f28823d88ea9b3a304894aaa5c38e681cd` | `99fb598ad1f4604566aa3b43eeddcafd3c780a6773fc954e03760c24a291325a` |
 
 Counterexamples:
-- `counterexamples/Q8_square_free_hamiltonian_cycle.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`
-- `counterexamples/Q9_square_free_hamiltonian_cycle.json`: `dbf024b5c1d2267e7f3a2d64c407c03c4ef2eab865e6af1d8523961c54ea514e`
-- `counterexamples/Q10_square_free_hamiltonian_cycle.json`: `34e095f828457f9e441cf3851e1be2fc8d82f324f6e285a356a0d615e0878aa2`
+- `data/counterexamples/Q8.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`
+- `data/counterexamples/Q9.json`: `dbf024b5c1d2267e7f3a2d64c407c03c4ef2eab865e6af1d8523961c54ea514e`
+- `data/counterexamples/Q10.json`: `34e095f828457f9e441cf3851e1be2fc8d82f324f6e285a356a0d615e0878aa2`
 
-Base pairs (Theorem S), checked by `counterexamples/check_base_pair.py`:
-- `data/base_pair_Q8.json`: `37a1182c7760154efe93552d4ab44f9fe600e75b1663ed6c3739cedb2acaec55`
-- `data/base_pair_Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
-- `data/base_pair_Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`
+Base pairs (Theorem S), checked by `verify/check_base_pair.py`:
+- `data/base_pairs/Q8.json`: `37a1182c7760154efe93552d4ab44f9fe600e75b1663ed6c3739cedb2acaec55`
+- `data/base_pairs/Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
+- `data/base_pairs/Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`
 
-Square-free Hamiltonian decomposition, checked by `counterexamples/check_decomposition.py`:
-- `data/decomposition_Q8.json`: `bb1556ae3ba6c46fff6f613528e67abb1c6b8c71869d82720c7d513ca127976b`
+Square-free Hamiltonian decomposition, checked by `verify/check_decomposition.py`:
+- `data/decompositions/Q8.json`: `bb1556ae3ba6c46fff6f613528e67abb1c6b8c71869d82720c7d513ca127976b`
 
 ## Environment
 

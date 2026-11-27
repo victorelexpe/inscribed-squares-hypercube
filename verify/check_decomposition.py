@@ -1,7 +1,7 @@
 """Standalone check (standard library only) that a file {"n", "cycles"} is a
 decomposition of Q_n into Hamiltonian cycles, each without an inscribed square.
 
-Usage: python counterexamples/check_decomposition.py FILE.json
+Usage: python verify/check_decomposition.py FILE.json
 """
 
 import itertools

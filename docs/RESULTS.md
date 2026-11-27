@@ -19,9 +19,9 @@ A square-free Hamiltonian cycle of \(Q_8\), starting at vertex 0, given by its d
 0165472502634234752701241574621620365367167031631731061041651461
 ```
 
-- **Found by** `cnf_search.py --n 8` (CaDiCaL via PySAT): 56 connectivity cuts, 54 s.
+- **Found by** `hypercube_squares/cnf.py --n 8` (CaDiCaL via PySAT): 56 connectivity cuts, 54 s.
 - **Edges per dimension:** 30, 38, 40, 28, 30, 30, 32, 28. All are below the paper's bound \(2^{n-2} = 64\), and every dimension satisfies the parity-balance theorem.
-- **Verified** by `counterexamples/independent_check.py`, which uses only the Python standard library. It checks all 1792 faces of \(Q_8\), and all 32 640 pairs of cycle edges against the literal definition.
+- **Verified** by `verify/check_cycle.py`, which uses only the Python standard library. It checks all 1792 faces of \(Q_8\), and all 32 640 pairs of cycle edges against the literal definition.
 
 ## n = 9: counterexample
 
@@ -38,17 +38,17 @@ A square-free Hamiltonian cycle of \(Q_9\), starting at vertex 0:
 4870182184584685345103560865862104107347581035681038605618014351
 ```
 
-- **Found by** `cnf_search.py --n 9`: 39 connectivity cuts, 113 s.
+- **Found by** `hypercube_squares/cnf.py --n 9`: 39 connectivity cuts, 113 s.
 - **Edges per dimension:** 48, 54, 50, 64, 62, 60, 62, 56, 56. Parity balance holds in every dimension.
-- **Verified** by `counterexamples/independent_check.py`: all 4608 faces, all 130 816 pairs of cycle edges.
+- **Verified** by `verify/check_cycle.py`: all 4608 faces, all 130 816 pairs of cycle edges.
 
 ## n = 10: counterexample
 
-A square-free Hamiltonian cycle of \(Q_{10}\) is in `counterexamples/Q10_square_free_hamiltonian_cycle.json` (1024 vertices).
+A square-free Hamiltonian cycle of \(Q_{10}\) is in `data/counterexamples/Q10.json` (1024 vertices).
 
-- **Found by** `cnf_search.py --n 10`: 50 connectivity cuts, 148 s.
+- **Found by** `hypercube_squares/cnf.py --n 10`: 50 connectivity cuts, 148 s.
 - **Edges per dimension:** 98, 98, 96, 104, 100, 104, 104, 100, 106, 114. Parity balance holds in every dimension.
-- **Verified** by `counterexamples/independent_check.py`: all 11 520 faces, all 523 776 pairs of cycle edges.
+- **Verified** by `verify/check_cycle.py`: all 11 520 faces, all 523 776 pairs of cycle edges.
 
 ## n ≤ 7: the conjecture holds, for a stronger reason
 
@@ -63,13 +63,13 @@ An independent check with Hamiltonicity encoded directly (CP-SAT `AddCircuit`, c
 
 ## 2-factors for n ≥ 8
 
-Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Explicit examples are in [`data/`](../data); check them with `counterexamples/independent_check.py`. This explains why n = 8 is the threshold: from there on, square-freeness can only fail because of connectivity, and the counterexamples for n = 8, 9, 10 show that it does not.
+Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Explicit examples are in [`data/`](../data); check them with `verify/check_cycle.py`. This explains why n = 8 is the threshold: from there on, square-freeness can only fail because of connectivity, and the counterexamples for n = 8, 9, 10 show that it does not.
 
 ## Square-free Hamiltonian decomposition of Q_8
 
-\(Q_8\) is the union of 4 edge-disjoint Hamiltonian cycles, **each of them square-free**: [`data/decomposition_Q8.json`](../data/decomposition_Q8.json).
-- **Found by** `decompose.py --n 8`: 29 connectivity cuts, 99 s.
-- **Verified** by `counterexamples/check_decomposition.py` (standard library only): every cycle is Hamiltonian and square-free, and together they cover all 1024 edges exactly once.
+\(Q_8\) is the union of 4 edge-disjoint Hamiltonian cycles, **each of them square-free**: [`data/decompositions/Q8.json`](../data/decompositions/Q8.json).
+- **Found by** `hypercube_squares/decompose.py --n 8`: 29 connectivity cuts, 99 s.
+- **Verified** by `verify/check_decomposition.py` (standard library only): every cycle is Hamiltonian and square-free, and together they cover all 1024 edges exactly once.
 
 ## Minimum number of inscribed squares
 
@@ -86,4 +86,4 @@ Over all Hamiltonian cycles of \(Q_n\):
 | 9 | — | 0 | 0 |
 | 10 | — | 0 | 0 |
 
-Exact values come from `sat_search.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 optimality was proved by CP-SAT (`sat_search.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares_Q5.json`.
+Exact values come from `hypercube_squares/cpsat.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 optimality was proved by CP-SAT (`hypercube_squares/cpsat.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares/Q5.json`.

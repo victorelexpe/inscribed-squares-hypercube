@@ -8,17 +8,17 @@ pytest.importorskip("pysat")
 
 from pysat.solvers import Solver  # noqa: E402
 
-import construct  # noqa: E402
-from cnf_search import HypercubeCNF  # noqa: E402
-from pair_search import alternating_8cycles, cycle_edges, three_disjoint  # noqa: E402
-from verifier import is_hamiltonian_cycle, iter_inscribed_squares  # noqa: E402
+from hypercube_squares import construction as construct  # noqa: E402
+from hypercube_squares.cnf import HypercubeCNF  # noqa: E402
+from hypercube_squares.pairs import alternating_8cycles, cycle_edges, three_disjoint  # noqa: E402
+from hypercube_squares.verifier import is_hamiltonian_cycle, iter_inscribed_squares  # noqa: E402
 
 
 def toy_base_pair(n=6):
     """Two edge-disjoint Hamiltonian cycles of Q_n (squares allowed) with 3 disjoint alternating 8-cycles."""
     import random
 
-    import sat_search
+    from hypercube_squares import cpsat as sat_search
     from ortools.sat.python import cp_model
 
     m, arc = sat_search.build_model(n, squares=None, symmetry=False)
@@ -72,7 +72,7 @@ def test_base_pairs_lift(n):
     import json
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    d = json.load(open(os.path.join(root, "data", f"base_pair_Q{n}.json")))
+    d = json.load(open(os.path.join(root, "data", "base_pairs", f"Q{n}.json")))
     construct.check_base_pair(d["n"], d["C"], d["D"], d["walks"])
     m, C2, D2, W2 = construct.lift(d["n"], d["C"], d["D"], d["walks"])
     construct.check_base_pair(m, C2, D2, W2)  # square-free, edge-disjoint, walks alternate

@@ -8,9 +8,9 @@ The proof has three parts. Each can be checked on its own, and each is listed wi
 
 | Part | Type | Where |
 |---|---|---|
-| A. No square-free 2-factor for \(n \le 7\) | computer, certified | [CERTIFICATES.md](CERTIFICATES.md), `cnf_search.py` |
+| A. No square-free 2-factor for \(n \le 7\) | computer, certified | [CERTIFICATES.md](CERTIFICATES.md), `hypercube_squares/cnf.py` |
 | B. Theorem S: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper | [paper/note.pdf](../paper/note.pdf), §2 |
-| C. Base pairs for \(n = 8, 9, 10\) | finite data | `data/base_pair_Q*.json` |
+| C. Base pairs for \(n = 8, 9, 10\) | finite data | `data/base_pairs/*.json` |
 
 B and C together give every \(n \ge 8\), since every \(n \ge 8\) is 8, 9 or 10 plus a multiple of 3.
 
@@ -55,12 +55,12 @@ The full proof is in the note. These are the steps where an error would most lik
 **Empirical support** (not a substitute for checking the proof):
 
 - `tests/test_construction.py` lifts a base pair of \(Q_6\) whose cycles do have squares, and checks that every inscribed square of the lifted cycles stays inside a single copy. Cases 6–8 above say exactly that.
-- `construct.py` applies the construction for every n ≤ 20 and re-verifies the output.
+- `hypercube_squares/construction.py` applies the construction for every n ≤ 20 and re-verifies the output.
 
 ## C. Base pairs for n = 8, 9, 10
 
 ```bash
-python counterexamples/check_base_pair.py data/base_pair_Q8.json data/base_pair_Q9.json data/base_pair_Q10.json
+python verify/check_base_pair.py data/base_pairs/Q8.json data/base_pairs/Q9.json data/base_pairs/Q10.json
 ```
 
 The script uses only the Python standard library. It checks:

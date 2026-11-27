@@ -4,7 +4,7 @@ given automorphism of Q_n (a coordinate permutation followed by an XOR mask).
 
 Imposing a symmetry shrinks the search space, and cycles with a common
 symmetry across several n are the natural starting point for a general
-construction (see docs/CONSTRUCTION.md).
+construction (docs/CONSTRUCTION.md).
 
 Symmetries (--aut):
   complement            v -> v XOR 11...1 (antipodal map)
@@ -14,8 +14,8 @@ Symmetries (--aut):
   perm:P0,P1,...[:MASK] coordinate i -> P_i, then XOR MASK (binary)
 
 Usage:
-    python symmetric_search.py --n 8 --aut complement
-    python symmetric_search.py --n 9 --aut complement --time_limit 3600
+    python -m hypercube_squares.symmetric --n 8 --aut complement
+    python -m hypercube_squares.symmetric --n 9 --aut complement --time_limit 3600
 """
 
 from __future__ import annotations
@@ -27,10 +27,10 @@ import queue
 import time
 from pathlib import Path
 
-from cnf_search import HypercubeCNF
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .cnf import HypercubeCNF
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
 def parse_automorphism(spec: str, n: int):

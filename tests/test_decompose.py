@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 pytest.importorskip("pysat")
 
-import decompose  # noqa: E402
+from hypercube_squares import decompose  # noqa: E402
 
 
 @pytest.mark.parametrize("n", [4, 6])

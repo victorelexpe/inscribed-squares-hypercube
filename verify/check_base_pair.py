@@ -1,6 +1,6 @@
 """Standalone check of a base pair for Theorem S (standard library only).
 
-Usage: python counterexamples/check_base_pair.py FILE.json
+Usage: python verify/check_base_pair.py FILE.json
 
 A base pair {"n", "C", "D", "walks"} must satisfy:
   - C and D are Hamiltonian cycles of Q_n with no inscribed square;

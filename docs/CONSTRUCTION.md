@@ -61,15 +61,15 @@ So \(C'\) is square-free. \(D'\) is built in the same way with the roles of \(C\
 
 Finally, the copies of \(W_3\) in \(g_0, g_1, g_2\) are three vertex-disjoint 8-cycles alternating between \(C'\) and \(D'\); in odd copies, start the labelling one step later. None of their edges was removed, because \(W_3\) is disjoint from \(W_1\) and \(W_2\). ∎
 
-**Implementation and test.** `construct.py` builds the new base pair and re-verifies everything. `tests/test_construction.py` takes a base pair of \(Q_6\) whose cycles do have squares (no other kind exists in \(Q_6\)), lifts it to \(Q_9\), and checks that every inscribed square of \(C'\) and \(D'\) lies inside a single copy. Cases 2 and 3 of the proof say exactly this.
+**Implementation and test.** `hypercube_squares/construction.py` builds the new base pair and re-verifies everything. `tests/test_construction.py` takes a base pair of \(Q_6\) whose cycles do have squares (no other kind exists in \(Q_6\)), lifts it to \(Q_9\), and checks that every inscribed square of \(C'\) and \(D'\) lies inside a single copy. Cases 2 and 3 of the proof say exactly this.
 
 ## Observed (computer)
 
-Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one automorphism, with `python symmetric_search.py --n 8 --aut <spec>`:
+Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one automorphism, with `python -m hypercube_squares.symmetric --n 8 --aut <spec>`:
 
 | Symmetry | Result |
 |---|---|
-| complement \(v \mapsto \bar v\) | **exists** (3 s); stored in [`data/Q8_antipodal_square_free_cycle.json`](../data/Q8_antipodal_square_free_cycle.json) |
+| complement \(v \mapsto \bar v\) | **exists** (3 s); stored in [`data/symmetric/Q8_antipodal.json`](../data/symmetric/Q8_antipodal.json) |
 | cyclic rotation of coordinates | none (UNSAT, instant) |
 | rotation + complement | none (UNSAT, instant) |
 | XOR with a weight-1 or weight-2 vector | none, as proved in Lemma 2 (also checked by the tests for n = 5..8) |
@@ -77,9 +77,9 @@ Searches for square-free Hamiltonian cycles of \(Q_8\) invariant under one autom
 
 | n | Half-turn symmetry | Result |
 |---|---|---|
-| 8 | complement | **exists** (2–3 s), [`data/Q8_antipodal_square_free_cycle.json`](../data/Q8_antipodal_square_free_cycle.json) |
+| 8 | complement | **exists** (2–3 s), [`data/symmetric/Q8_antipodal.json`](../data/symmetric/Q8_antipodal.json) |
 | 9 | complement | impossible (Corollary 3a) |
-| 9 | XOR with \(011111111\) | **exists** (15 s, 56 cuts), [`data/Q9_halfturn_square_free_cycle.json`](../data/Q9_halfturn_square_free_cycle.json) |
+| 9 | XOR with \(011111111\) | **exists** (15 s, 56 cuts), [`data/symmetric/Q9_halfturn.json`](../data/symmetric/Q9_halfturn.json) |
 | 10 | complement | running |
 
 The antipodal \(Q_8\) cycle, starting at 0, is \(S\,S\) with
@@ -94,20 +94,14 @@ and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
 
 | n | Base pair | Consequence (Theorem S) |
 |---|---|---|
-| 8 | **found** (`pair_search.py`, 114 s), [`data/base_pair_Q8.json`](../data/base_pair_Q8.json), checked by `counterexamples/check_base_pair.py` | square-free Hamiltonian cycles for **n = 8, 11, 14, 17, …** (n ≡ 2 mod 3); lifted and verified by computer up to Q_20 |
-| 9 | **found** (59 s), [`data/base_pair_Q9.json`](../data/base_pair_Q9.json) | **n = 9, 12, 15, 18, …**; verified up to Q_18 |
-| 10 | **found** (8 s), [`data/base_pair_Q10.json`](../data/base_pair_Q10.json) | **n = 10, 13, 16, 19, …**; verified up to Q_19 |
+| 8 | **found** (`hypercube_squares/pairs.py`, 114 s), [`data/base_pairs/Q8.json`](../data/base_pairs/Q8.json), checked by `verify/check_base_pair.py` | square-free Hamiltonian cycles for **n = 8, 11, 14, 17, …** (n ≡ 2 mod 3); lifted and verified by computer up to Q_20 |
+| 9 | **found** (59 s), [`data/base_pairs/Q9.json`](../data/base_pairs/Q9.json) | **n = 9, 12, 15, 18, …**; verified up to Q_18 |
+| 10 | **found** (8 s), [`data/base_pairs/Q10.json`](../data/base_pairs/Q10.json) | **n = 10, 13, 16, 19, …**; verified up to Q_19 |
 
-## Plan
+## Reproduce
 
-1. **Base pairs for n = 8, 9, 10** (this proves every n ≥ 8 by Theorem S):
-   ```bash
-   python pair_search.py counterexamples/Q8_square_free_hamiltonian_cycle.json --time_limit 7200
-   python pair_search.py counterexamples/Q9_square_free_hamiltonian_cycle.json --time_limit 7200
-   python pair_search.py counterexamples/Q10_square_free_hamiltonian_cycle.json --time_limit 7200
-   ```
-   If a search fails for one cycle C, try another square-free cycle of the same dimension (e.g. from `data/` or a new `cnf_search.py` run).
-2. **Check and lift** each base pair:
-   ```bash
-   python construct.py results/base_pair_Q8.json --up-to 17
-   ```
+```bash
+python -m hypercube_squares.pairs data/counterexamples/Q8.json      # search a base pair from a square-free cycle
+python verify/check_base_pair.py data/base_pairs/*.json             # check the base pairs (standard library only)
+python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 20   # apply Theorem S and re-verify
+```

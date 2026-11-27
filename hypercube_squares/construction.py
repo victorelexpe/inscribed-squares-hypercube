@@ -15,7 +15,7 @@ D': the same with the roles of C and D swapped, using z_k = W2[k].
 New walks: copies of W3 in three different copies.
 
 Usage:
-    python construct.py results/base_pair_Q8.json --up-to 17
+    python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 17
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ import json
 import time
 from pathlib import Path
 
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
 GRAY3 = [0, 1, 3, 2, 6, 7, 5, 4]
 
@@ -105,7 +105,7 @@ def main():
         print(f"Q_{n}: two edge-disjoint square-free Hamiltonian cycles + 3 alternating 8-cycles VERIFIED "
               f"({len(C)} vertices, {time.time() - t:.1f}s)", flush=True)
         if a.save:
-            out = Path(__file__).resolve().parent / "results"
+            out = Path(__file__).resolve().parent.parent / "results"
             out.mkdir(exist_ok=True)
             (out / f"constructed_Q{n}.json").write_text(json.dumps({"n": n, "C": C, "D": D, "walks": walks}))
 

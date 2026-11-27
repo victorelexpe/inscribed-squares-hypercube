@@ -1,6 +1,6 @@
 # Inscribed squares in Hamiltonian cycles of the hypercube
 
-Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) conjectured that *every Hamiltonian cycle of the hypercube \(Q_n\) contains the two opposite edges of some 4-cycle* (an inscribed square). This repository shows that the conjecture holds exactly for \(n \le 7\): certificates for \(n \le 7\), and a construction with proof for every \(n \ge 8\).
+Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) conjectured that *every Hamiltonian cycle of the hypercube \(Q_n\) contains the two opposite edges of some 4-cycle* (an **inscribed square**). This repository settles the conjecture.
 
 ## Result
 
@@ -9,25 +9,22 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 | n | Conjecture | Evidence |
 |---|---|---|
 | 2–7 | **true** | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
-| **≥ 8** | **false** | Theorem S lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf) and [CONSTRUCTION.md](docs/CONSTRUCTION.md)); base pairs for n = 8, 9, 10 in [`data/`](data). Explicit cycles for n = 8, 9, 10 in [`counterexamples/`](counterexamples); the construction is computer-checked for every n ≤ 20 |
+| **≥ 8** | **false** | Theorem S lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf)); base pairs for n = 8, 9, 10 in [`data/base_pairs/`](data/base_pairs). Computer-checked for every n ≤ 20 |
 
-Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles** ([`data/decomposition_Q8.json`](data/decomposition_Q8.json)).
+Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles**.
 
-Note: [`paper/note.pdf`](paper/note.pdf). All numbers: [`docs/RESULTS.md`](docs/RESULTS.md).
+The note is [`paper/note.pdf`](paper/note.pdf). To check the proof, start with the [reviewer's guide](docs/REVIEW.md).
 
-## Verify the counterexamples
+## Verify
 
-No dependencies, standard library only:
+The scripts in `verify/` use only the Python standard library and import nothing from this repository:
 
 ```bash
-python counterexamples/independent_check.py counterexamples/*.json
-python counterexamples/independent_check.py data/square_free_2factor_*.json   # square-free 2-factors
-python counterexamples/check_base_pair.py data/base_pair_Q*.json             # base pairs for Theorem S
-python counterexamples/check_decomposition.py data/decomposition_Q8.json     # square-free decomposition of Q_8
-python construct.py data/base_pair_Q8.json --up-to 20                        # lift and re-verify
+python verify/check_cycle.py data/counterexamples/*.json        # square-free Hamiltonian cycles, n = 8, 9, 10
+python verify/check_base_pair.py data/base_pairs/*.json         # base pairs for Theorem S
+python verify/check_decomposition.py data/decompositions/Q8.json
+python verify/check_cycle.py data/two_factors/*.json            # square-free 2-factors, n = 8, 9, 10
 ```
-
-It checks that each cycle is Hamiltonian, then checks every 2-face of the cube, and every pair of cycle edges against the literal definition.
 
 ## Reproduce
 
@@ -35,25 +32,34 @@ It checks that each cycle is Hamiltonian, then checks every 2-face of the cube, 
 pip install -r requirements.txt
 python -m pytest -q
 
-python cnf_search.py --n 8                            # finds a square-free Hamiltonian cycle (~1 min on a laptop; n = 9, 10: ~2–3 min)
-python cnf_search.py --n 7 --certify --no-symmetry    # DRAT certificate for n = 7 (needs kissat, drat-trim)
-python sat_search.py --n 7 --depth 10 --shard 0/1     # independent CP-SAT check of n = 7
+python -m hypercube_squares.cnf --n 8                              # a square-free Hamiltonian cycle (~1 min)
+python -m hypercube_squares.pairs data/counterexamples/Q8.json     # a base pair (~2 min)
+python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 20
+python -m hypercube_squares.cnf --n 7 --certify --no-symmetry      # DRAT certificate for n = 7 (needs kissat, drat-trim)
 ```
 
-## Contents
+## Layout
 
-| Path | Contents |
-|---|---|
-| `verifier.py` | Exact checker for Hamiltonian cycles and inscribed squares |
-| `cnf_search.py` | SAT search with lazy connectivity cuts, cube-and-conquer, DRAT certificates |
-| `sat_search.py` | CP-SAT search: existence, minimum number of squares, cube-and-conquer |
-| `symmetric_search.py` | Search for square-free cycles invariant under a chosen automorphism |
-| `decompose.py` | Square-free Hamiltonian decompositions (n even) |
-| `pair_search.py`, `construct.py` | Base pairs and construction S (from n to n + 3), towards every n ≥ 8 |
-| `counterexamples/` | The Q_8, Q_9 and Q_10 cycles and the standalone verifier |
-| `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; half-turn symmetric square-free cycles of Q_8, Q_9 |
-| `paper/` | Note (LaTeX + PDF) |
-| `tests/` | pytest suite |
-| `docs/` | [Results](docs/RESULTS.md) · [Reviewer's guide](docs/REVIEW.md) · [Certificates](docs/CERTIFICATES.md) · [Towards every n ≥ 8](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |
+```
+hypercube_squares/   search, construction and checking code (python -m hypercube_squares.<module>)
+  verifier.py        Hamiltonian cycles and inscribed squares
+  cnf.py             SAT search with lazy connectivity cuts; DRAT certificates
+  cpsat.py           CP-SAT search; minimum number of squares; cube-and-conquer
+  pairs.py           base pairs for Theorem S
+  construction.py    Theorem S: from Q_n to Q_(n+3)
+  decompose.py       square-free Hamiltonian decompositions
+  symmetric.py       square-free cycles with a prescribed symmetry
+verify/              standalone checkers (standard library only)
+data/
+  counterexamples/   square-free Hamiltonian cycles of Q_8, Q_9, Q_10
+  base_pairs/        base pairs for n = 8, 9, 10
+  decompositions/    Q_8 split into 4 square-free Hamiltonian cycles
+  two_factors/       square-free 2-factors of Q_8, Q_9, Q_10
+  symmetric/         half-turn symmetric square-free cycles
+  min_squares/       a Hamiltonian cycle of Q_5 with the minimum number (16) of squares
+paper/               the note (LaTeX + PDF)
+docs/                results, certificates, construction, methods, literature, review guide, roadmap
+tests/               pytest suite
+```
 
-The exploratory work (heuristic search, LLM agents for lemmas) lives in [hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares).
+Documentation: [Results](docs/RESULTS.md) · [Reviewer's guide](docs/REVIEW.md) · [Certificates](docs/CERTIFICATES.md) · [Construction](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md)

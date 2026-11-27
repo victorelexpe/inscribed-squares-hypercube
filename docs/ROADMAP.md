@@ -16,12 +16,12 @@
 
 Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 
-- [x] n = 9 by `cnf_search.py` (113 s)
-- [x] n = 10 by `cnf_search.py` (148 s)
-- [ ] n = 11, 12 by `cnf_search.py`
+- [x] n = 9 by `hypercube_squares/cnf.py` (113 s)
+- [x] n = 10 by `hypercube_squares/cnf.py` (148 s)
+- [ ] n = 11, 12 by `hypercube_squares/cnf.py`
 - [x] Splitting lemma, no-naive-doubling corollary, small-translation and antipodal lemmas (proved, [CONSTRUCTION.md](CONSTRUCTION.md))
 - [x] Antipodal square-free cycle of Q_8 (sequence S S)
-- [ ] Antipodal / symmetric cycles for n = 9, 10, 11 (`symmetric_search.py`)
+- [ ] Antipodal / symmetric cycles for n = 9, 10, 11 (`hypercube_squares/symmetric.py`)
 - [x] Construction S with proof: a base pair in Q_n gives one in Q_(n+3) ([CONSTRUCTION.md](CONSTRUCTION.md))
 - [x] Base pair for n = 8 → every n ≡ 2 (mod 3), n ≥ 8
 - [x] Base pairs for n = 9, 10 → **every n ≥ 8** (2026-11-27)

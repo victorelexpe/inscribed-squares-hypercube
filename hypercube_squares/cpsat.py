@@ -27,10 +27,10 @@ subproblems by fixing the first edges of the cycle (canonical up to symmetry).
 Results go to a JSONL file, so runs can be resumed and sharded across machines.
 
 Usage:
-    python sat_search.py --n 5 --time_limit 60
-    python sat_search.py --n 7 --time_limit 3600 --workers 16 --paper-cuts
-    python sat_search.py --n 7 --depth 12 --count
-    python sat_search.py --n 7 --depth 12 --shard 0/8 --time_limit 600
+    python -m hypercube_squares.cpsat --n 5 --time_limit 60
+    python -m hypercube_squares.cpsat --n 7 --time_limit 3600 --workers 16 --paper-cuts
+    python -m hypercube_squares.cpsat --n 7 --depth 12 --count
+    python -m hypercube_squares.cpsat --n 7 --depth 12 --shard 0/8 --time_limit 600
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ import time
 
 from ortools.sat.python import cp_model
 
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
 
 def enumerate_prefixes(n: int, depth: int, prune_squares: bool = True) -> list[list[int]]:
@@ -194,7 +194,7 @@ def run_split(n: int, depth: int, shard: tuple[int, int], time_limit: float, wor
     prefixes = enumerate_prefixes(n, depth)
     i, k = shard
     mine = [p for idx, p in enumerate(prefixes) if idx % k == i]
-    out_dir = Path(__file__).resolve().parent / "results"
+    out_dir = Path(__file__).resolve().parent.parent / "results"
     out_dir.mkdir(exist_ok=True)
     tag = "_cuts" if paper_cuts else ""
     path = out_dir / f"sat_split_Q{n}_d{depth}{tag}.jsonl"
@@ -220,7 +220,7 @@ def run_split(n: int, depth: int, shard: tuple[int, int], time_limit: float, wor
             f.write(json.dumps(rec) + "\n")
         print(f"[{idx}/{len(todo)}] {status:10s} {dt:7.1f}s  prefix={p}")
         if cycle is not None:
-            from verifier import save_square_free
+            from .verifier import save_square_free
             print(f"*** COUNTEREXAMPLE FOUND — saved to {save_square_free(cycle, n, 'cp-sat-split')} ***")
             return
 
@@ -280,7 +280,7 @@ def main():
         ok = is_hamiltonian_cycle(cycle, a.n) and count_inscribed_squares(cycle, a.n) == 0
         if not ok:
             raise SystemExit("BUG: solver returned a cycle that fails independent verification")
-        from verifier import save_square_free
+        from .verifier import save_square_free
         path = save_square_free(cycle, a.n, "cp-sat")
         print(f"*** COUNTEREXAMPLE FOUND and independently verified — saved to {path} ***")
         print(cycle)

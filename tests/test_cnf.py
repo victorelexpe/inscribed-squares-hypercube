@@ -8,8 +8,8 @@ pytest.importorskip("pysat")
 
 from pysat.solvers import Solver  # noqa: E402
 
-import cnf_search as c  # noqa: E402
-from verifier import is_hamiltonian_cycle  # noqa: E402
+from hypercube_squares import cnf as c  # noqa: E402
+from hypercube_squares.verifier import is_hamiltonian_cycle  # noqa: E402
 
 
 def run(cnf):

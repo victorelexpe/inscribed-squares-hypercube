@@ -10,7 +10,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from verifier import (  # noqa: E402
+from hypercube_squares.verifier import (  # noqa: E402
     binary_reflected_gray_code,
     count_inscribed_squares,
     find_inscribed_square,
@@ -19,7 +19,7 @@ from verifier import (  # noqa: E402
 )
 
 ortools = pytest.importorskip("ortools")
-import sat_search  # noqa: E402
+from hypercube_squares import cpsat as sat_search  # noqa: E402
 from ortools.sat.python import cp_model  # noqa: E402
 
 
@@ -81,7 +81,7 @@ def test_witness_is_a_real_square():
 
 @pytest.mark.parametrize("n", [8, 9, 10])
 def test_counterexamples(n):
-    data = json.load(open(os.path.join(ROOT, "counterexamples", f"Q{n}_square_free_hamiltonian_cycle.json")))
+    data = json.load(open(os.path.join(ROOT, "data", "counterexamples", f"Q{n}.json")))
     cyc = data["cycle"]
     assert data["n"] == n and is_hamiltonian_cycle(cyc, n)
     assert count_inscribed_squares(cyc, n) == 0
@@ -137,7 +137,7 @@ def test_split_solves_known_cases(n, depth):
 def test_symmetric_search_respects_the_automorphism():
     """Without square clauses, a complement-invariant Hamiltonian cycle of Q_4 is found and is invariant."""
     pytest.importorskip("pysat")
-    import symmetric_search as ss
+    from hypercube_squares import symmetric as ss
 
     perm, mask = ss.parse_automorphism("complement", 4)
     out = ss.search(4, perm, mask, time_limit=60, squares=False)
@@ -149,7 +149,7 @@ def test_symmetric_search_respects_the_automorphism():
 
 
 def test_antipodal_q8_cycle():
-    data = json.load(open(os.path.join(ROOT, "data", "Q8_antipodal_square_free_cycle.json")))
+    data = json.load(open(os.path.join(ROOT, "data", "symmetric", "Q8_antipodal.json")))
     cyc = data["cycle"]
     assert is_hamiltonian_cycle(cyc, 8) and count_inscribed_squares(cyc, 8) == 0
     N = len(cyc)
@@ -160,7 +160,7 @@ def test_antipodal_q8_cycle():
 def test_no_invariance_under_small_translations(n):
     """Lemma 2: no square-free Hamiltonian cycle is invariant under XOR with a vector of weight 1 or 2."""
     pytest.importorskip("pysat")
-    import symmetric_search as ss
+    from hypercube_squares import symmetric as ss
 
     for mask in (0b1, 0b11):
         out = ss.search(n, list(range(n)), mask, time_limit=60)
@@ -168,7 +168,7 @@ def test_no_invariance_under_small_translations(n):
 
 
 def test_halfturn_q9_cycle():
-    data = json.load(open(os.path.join(ROOT, "data", "Q9_halfturn_square_free_cycle.json")))
+    data = json.load(open(os.path.join(ROOT, "data", "symmetric", "Q9_halfturn.json")))
     cyc = data["cycle"]
     assert is_hamiltonian_cycle(cyc, 9) and count_inscribed_squares(cyc, 9) == 0
     N = len(cyc)

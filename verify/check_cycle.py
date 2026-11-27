@@ -1,6 +1,6 @@
 """Standalone check (standard library only, no imports from this repo).
 
-Usage: python counterexamples/independent_check.py FILE.json [FILE.json ...]
+Usage: python verify/check_cycle.py FILE.json [FILE.json ...]
 
 A file holds either {"n": n, "cycle": [...]}, a Hamiltonian cycle, or
 {"n": n, "cycles": [[...], ...]}, a 2-factor (disjoint cycles covering all

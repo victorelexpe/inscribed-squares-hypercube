@@ -11,7 +11,7 @@ as in cnf_search.py). Symmetry breaking (sound): at vertex 0, colour c uses
 the edges in directions 2c and 2c+1 (relabel colours and coordinates).
 
 Usage:
-    python decompose.py --n 8 --time_limit 7200
+    python -m hypercube_squares.decompose --n 8 --time_limit 7200
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ import queue
 import time
 from pathlib import Path
 
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
 def build(n: int, squares: bool = True):

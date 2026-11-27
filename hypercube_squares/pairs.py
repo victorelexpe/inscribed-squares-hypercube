@@ -9,7 +9,7 @@ square-free, degree 2, no edge of C, connectivity by lazy cuts. Alternating
 ones exist, D is blocked and the search continues.
 
 Usage:
-    python pair_search.py counterexamples/Q8_square_free_hamiltonian_cycle.json --time_limit 3600
+    python -m hypercube_squares.pairs data/counterexamples/Q8.json --time_limit 3600
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ import queue
 import time
 from pathlib import Path
 
-from cnf_search import HypercubeCNF
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .cnf import HypercubeCNF
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
 def ek(u: int, v: int) -> tuple[int, int]:

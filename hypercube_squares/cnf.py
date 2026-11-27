@@ -28,9 +28,9 @@ re-check: (1) the base clauses with ``--check``, (2) each cut clause is the
 boundary of its recorded set, (3) the DRAT proof.
 
 Usage:
-    python cnf_search.py --n 6
-    python cnf_search.py --n 7 --certify              # needs: brew install kissat
-    python cnf_search.py --n 8 --depth 12 --shard 0/8 # cube-and-conquer via assumptions
+    python -m hypercube_squares.cnf --n 6
+    python -m hypercube_squares.cnf --n 7 --certify              # needs: brew install kissat
+    python -m hypercube_squares.cnf --n 8 --depth 12 --shard 0/8 # cube-and-conquer via assumptions
 """
 
 from __future__ import annotations
@@ -43,9 +43,9 @@ import subprocess
 import time
 from pathlib import Path
 
-from verifier import count_inscribed_squares, is_hamiltonian_cycle
+from .verifier import count_inscribed_squares, is_hamiltonian_cycle
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
 class HypercubeCNF:
@@ -203,14 +203,14 @@ def main():
         if status == "UNSAT" and not cnf.cut_sets:
             print(f"  No cut was needed: Q_{a.n} has no square-free 2-FACTOR at all (stronger statement).")
         if status == "SAT":
-            from verifier import save_square_free
+            from .verifier import save_square_free
             print(f"*** COUNTEREXAMPLE, verified — saved to {save_square_free(cyc, a.n, 'cnf')} ***")
         elif a.certify:
             certify(cnf, f"cnf_Q{a.n}{'_nosym' if a.no_symmetry else ''}")
         return
 
     # cube-and-conquer with assumptions; cuts learned on one cube help the next
-    from sat_search import enumerate_prefixes
+    from .cpsat import enumerate_prefixes
 
     i, k = map(int, a.shard.split("/"))
     prefixes = [pr for idx, pr in enumerate(enumerate_prefixes(a.n, a.depth)) if idx % k == i]
@@ -232,7 +232,7 @@ def main():
                 f.write(json.dumps({"prefix": pr, "status": status, "seconds": round(dt, 2)}) + "\n")
             print(f"[{idx}/{len(todo)}] {status} {dt:.1f}s  cuts={len(cnf.cut_sets)}", flush=True)
             if status == "SAT":
-                from verifier import save_square_free
+                from .verifier import save_square_free
                 print(f"*** COUNTEREXAMPLE — saved to {save_square_free(cyc, a.n, 'cnf-split')} ***")
                 return
     print(f"Shard done in {time.time() - t0:.0f}s")

@@ -121,7 +121,7 @@ def save_square_free(cycle: list[int], n: int, source: str):
 
     assert is_hamiltonian_cycle(cycle, n)
     assert count_inscribed_squares(cycle, n) == 0
-    out = Path(__file__).resolve().parent / "results"
+    out = Path(__file__).resolve().parent.parent / "results"
     out.mkdir(exist_ok=True)
     path = out / f"square_free_Q{n}_{int(time.time())}.json"
     path.write_text(json.dumps({"n": n, "source": source, "cycle": cycle}))
