@@ -26,6 +26,11 @@ Counterexamples:
 - `counterexamples/Q9_square_free_hamiltonian_cycle.json`: `dbf024b5c1d2267e7f3a2d64c407c03c4ef2eab865e6af1d8523961c54ea514e`
 - `counterexamples/Q10_square_free_hamiltonian_cycle.json`: `34e095f828457f9e441cf3851e1be2fc8d82f324f6e285a356a0d615e0878aa2`
 
+Base pairs (Theorem S), checked by `counterexamples/check_base_pair.py`:
+- `data/base_pair_Q8.json`: `37a1182c7760154efe93552d4ab44f9fe600e75b1663ed6c3739cedb2acaec55`
+- `data/base_pair_Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
+- `data/base_pair_Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`
+
 ## Environment
 
 MacBook Pro (Apple M1 Pro), macOS 26.6.2, Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15.6755, kissat 4.0.4, drat-trim commit `2e3b2dc`.

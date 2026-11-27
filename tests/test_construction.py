@@ -67,11 +67,12 @@ def test_lift_structure_and_that_squares_never_cross_copies():
             assert low1 >> n == low2 >> n  # same copy
 
 
-def test_q8_base_pair_lifts_to_q11():
+@pytest.mark.parametrize("n", [8, 9, 10])
+def test_base_pairs_lift(n):
     import json
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    d = json.load(open(os.path.join(root, "data", "base_pair_Q8.json")))
+    d = json.load(open(os.path.join(root, "data", f"base_pair_Q{n}.json")))
     construct.check_base_pair(d["n"], d["C"], d["D"], d["walks"])
     m, C2, D2, W2 = construct.lift(d["n"], d["C"], d["D"], d["walks"])
     construct.check_base_pair(m, C2, D2, W2)  # square-free, edge-disjoint, walks alternate

@@ -5,25 +5,27 @@
 \usepackage[utf8]{inputenc}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{conjecture}{Conjecture}
-\newtheorem{observation}{Observation}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 
-\title{The inscribed squares conjecture for Hamiltonian cycles\\ of the hypercube fails in dimensions~8, 9 and~10}
-\author{Victor Hasim Elexpe Ahamri\\ \small\texttt{https://github.com/victorelexpe/inscribed-squares-hypercube}}
+\title{The inscribed squares conjecture for Hamiltonian cycles\\ of the hypercube holds exactly in dimensions $2 \le n \le 7$}
+\author{Victor Hasim Elexpe Ahamri\\ \small\url{https://github.com/victorelexpe/inscribed-squares-hypercube}}
 \date{November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We give Hamiltonian cycles of $Q_8$, $Q_9$ and $Q_{10}$ with no inscribed square, so the conjecture is false. We also show that, for $2 \le n \le 7$, $Q_n$ has no square-free $2$-factor at all, which is stronger than the conjecture in those dimensions. For $3 \le n \le 7$ this is certified by DRAT proofs checked with \texttt{drat-trim}, without any symmetry-breaking assumption. In contrast, square-free $2$-factors exist for $n = 8, 9, 10$.
+Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We show that the conjecture fails for every $n \ge 8$. We give a construction that turns a suitable pair of edge-disjoint square-free Hamiltonian cycles of $Q_n$ into such a pair for $Q_{n+3}$, and we find the required pairs for $n = 8, 9, 10$ by a SAT search; they are certified by a short independent check. We also show that for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free, which strengthens the known positive cases; for $3 \le n \le 7$ this is certified by DRAT proofs.
 \end{abstract}
 
 \section{Introduction}
 
-The vertices of $Q_n$ are the integers $0,\dots,2^n-1$, two of them adjacent when their binary expansions differ in exactly one bit. A $2$-face of $Q_n$ is a $4$-cycle $v,\ v\oplus 2^i,\ v\oplus 2^i\oplus 2^j,\ v\oplus 2^j$ with $i \ne j$. Its edges form two pairs of \emph{opposite} edges.
+The vertices of $Q_n$ are the integers $0,\dots,2^n-1$, two of them adjacent when their binary expansions differ in exactly one bit; $e_i = 2^i$ and $\oplus$ is bitwise XOR. A $2$-face of $Q_n$ is a $4$-cycle $v,\ v\oplus e_i,\ v\oplus e_i\oplus e_j,\ v\oplus e_j$ with $i \ne j$; its edges form two pairs of \emph{opposite} edges.
 
 \begin{definition}
 A subgraph $H \subseteq Q_n$ \emph{contains an inscribed square} if it contains both edges of an opposite pair of some $2$-face. Otherwise $H$ is \emph{square-free}.
@@ -33,26 +35,63 @@ A subgraph $H \subseteq Q_n$ \emph{contains an inscribed square} if it contains 
 For every $n \ge 2$, no Hamiltonian cycle of $Q_n$ is square-free.
 \end{conjecture}
 
-The conjecture was proved in \cite{SML} for $n \le 7$, together with the parity-balance theorem for $i$-th dimension edges and the fact that a cycle with more than $2^{n-2}$ edges in one dimension has an inscribed square.
+The authors proved it for $n \le 7$ and remarked that computer experiments suggested it for all $n$ \cite{SML}. Our main result settles it.
 
-\begin{theorem}\label{thm:counterexample}
-$Q_8$, $Q_9$ and $Q_{10}$ have square-free Hamiltonian cycles. Hence the conjecture is false.
+\begin{theorem}\label{thm:main}
+Let $n \ge 2$. $Q_n$ has a square-free Hamiltonian cycle if and only if $n \ge 8$. Moreover, for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free.
 \end{theorem}
 
-\begin{theorem}\label{thm:twofactors}
-For $2 \le n \le 7$, every $2$-factor of $Q_n$ contains an inscribed square.
+The ``only if'' part and its strengthening to $2$-factors are computational (Section~\ref{sec:small}). For the ``if'' part, Theorem~\ref{thm:lift} lifts a \emph{base pair} (Definition~\ref{def:base}) from $Q_n$ to $Q_{n+3}$, and Section~\ref{sec:base} gives base pairs for $n = 8, 9, 10$. The contrast with $2$-factors is sharp: square-free $2$-factors exist for $n = 8, 9, 10$, so up to $n = 7$ connectivity plays no role, while from $n = 8$ on square-free cycles exist.
+
+\section{From $n$ to $n+3$}
+
+\begin{definition}\label{def:base}
+A \emph{base pair} in $Q_n$ is a tuple $(C, D, W_1, W_2, W_3)$ where $C$ and $D$ are edge-disjoint square-free Hamiltonian cycles of $Q_n$, and $W_1, W_2, W_3$ are pairwise vertex-disjoint $8$-cycles of $Q_n$, written $w_0 w_1 \cdots w_7$, whose edges alternate between $C$ and $D$. That is,
+\[ w_0w_1,\ w_2w_3,\ w_4w_5,\ w_6w_7 \in C \quad\text{and}\quad w_1w_2,\ w_3w_4,\ w_5w_6,\ w_7w_0 \in D. \]
+\end{definition}
+
+\begin{theorem}\label{thm:lift}
+If $Q_n$ has a base pair, then so does $Q_{n+3}$.
 \end{theorem}
 
-\begin{observation}
-$Q_n$ has square-free $2$-factors for $n = 8, 9, 10$, with $6$, $4$ and $7$ cycles respectively (explicit examples in the repository, \texttt{data/}).
-\end{observation}
+\begin{proof}
+Write $Q_{n+3} = Q_n \times Q_3$ and call $Q_n \times \{g\}$ the \emph{copy} $g$. Fix a Hamiltonian cycle $g_0, g_1, \dots, g_7$ of $Q_3$ (a Gray cycle). Consecutive $g_k$ differ in one coordinate, so the parity of $|g_k|$ equals that of $k$. Indices $k$ are taken mod $8$.
 
-Theorem~\ref{thm:twofactors} confirms the cases $n\le 7$ of \cite{SML} by an independent method, with machine-checkable certificates; we have not checked the proof given in \cite{SML}. Together with the observation, it shows that connectivity of the cycle is irrelevant up to $n = 7$ and becomes essential from $n = 8$ on. This is exactly where the conjecture breaks.
+\emph{The cycle $C'$.} Let $C_k = C$ for even $k$ and $C_k = D$ for odd $k$. With $W_1 = w_0 \cdots w_7$, put $y_k = w_{k+1}$. Then $y_{k-1} y_k = w_k w_{k+1}$ lies in $C$ for even $k$ and in $D$ for odd $k$, that is, in $C_k$. Hence $P_k = C_k - y_{k-1}y_k$ is a Hamiltonian path of $Q_n$ from $y_{k-1}$ to $y_k$. Let $C'$ consist of the copies $P_k \times \{g_k\}$ together with the \emph{crossing edges} $(y_k, g_k)(y_k, g_{k+1})$ for $k = 0,\dots,7$. Following $P_0, $ the crossing at $y_0$, $P_1$, \dots, $P_7$ and the crossing at $y_7$ visits every vertex once, so $C'$ is a Hamiltonian cycle of $Q_{n+3}$.
 
-\section{The counterexamples}
+\emph{$C'$ is square-free.} A $2$-face of $Q_{n+3}$ is spanned by two coordinate directions. We distinguish three cases.
+\begin{enumerate}
+\item Both directions belong to $Q_n$. The face lies in one copy $g_k$, where $C'$ is contained in $C_k$, which is square-free.
+\item One direction $e$ belongs to $Q_n$ and one direction $i$ to $Q_3$. The face is $\{u, u \oplus e\} \times \{g, g \oplus i\}$. One opposite pair is the edge $\{u, u\oplus e\}$ in the copies $g$ and $g \oplus i$. These copies have different parity, so the part of $C'$ in one of them is contained in $C$ and the part in the other is contained in $D$; as $C \cap D = \emptyset$, both edges cannot be in $C'$. The other opposite pair consists of two crossing edges between the copies $g$ and $g \oplus i$. But $C'$ has at most one crossing edge between any two copies, since the Gray cycle uses each edge of $Q_3$ at most once.
+\item Both directions belong to $Q_3$. Both opposite pairs consist of two crossing edges at the same vertex $u$ of $Q_n$. The crossing edges of $C'$ are at $y_0, \dots, y_7$, which are distinct, so $C'$ has at most one crossing edge at each $u$.
+\end{enumerate}
 
-We describe a Hamiltonian cycle of $Q_8$ by its start vertex $0$ and its \emph{transition sequence} $t_1 t_2 \dots t_{256}$. The $k$-th vertex is $v_k = v_{k-1} \oplus 2^{t_k}$. The cycle is:
+\emph{The cycle $D'$.} Swap the roles of $C$ and $D$: let $D_k = D$ for even $k$ and $D_k = C$ for odd $k$, and use $W_2 = w'_0 \cdots w'_7$ with $z_k = w'_k$. Then $z_{k-1}z_k = w'_{k-1}w'_k$ lies in $D$ for even $k$ and in $C$ for odd $k$, i.e.\ in $D_k$. The same construction gives a Hamiltonian cycle $D'$, square-free by the same argument.
 
+\emph{Edge-disjointness.} In each copy, one of $C'$, $D'$ is contained in $C$ and the other in $D$. The crossing edges of $C'$ are at the vertices of $W_1$, those of $D'$ at the vertices of $W_2$, and $W_1 \cap W_2 = \emptyset$.
+
+\emph{Alternating $8$-cycles.} Take the copies of $W_3$ in $g_0, g_1, g_2$. In each copy $g_k$, the edges of $C$ belong to $C'$ and those of $D$ to $D'$ when $k$ is even, and the other way round when $k$ is odd. So each copy of $W_3$ alternates between $C'$ and $D'$; in odd copies, start the labelling at $w_1$. No edge of $W_3$ was removed, because $W_3$ is vertex-disjoint from $W_1$ and $W_2$. The three copies are vertex-disjoint.
+\end{proof}
+
+\begin{remark}
+Joining copies of edge-disjoint Hamiltonian cycles along a cycle of a product is a standard tool, for instance in decompositions of hypercubes into Hamiltonian cycles. What the proof adds is the square-freeness bookkeeping. One cannot use two copies only ($Q_{n+1} = Q_n \times Q_1$): the two crossing edges would then be at the ends of a removed edge, hence adjacent, and would form an inscribed square.
+\end{remark}
+
+\section{Base pairs for $n = 8, 9, 10$}\label{sec:base}
+
+\begin{lemma}\label{lem:base}
+$Q_8$, $Q_9$ and $Q_{10}$ have base pairs.
+\end{lemma}
+
+\begin{proof}
+Explicit base pairs are given in the repository, in \path{data/base_pair_Q8.json}, \path{data/base_pair_Q9.json} and \path{data/base_pair_Q10.json}. Each file lists the two cycles and the three $8$-cycles; checking Definition~\ref{def:base} is a finite verification, done by the standalone script \path{counterexamples/check_base_pair.py}, which uses only the Python standard library. It checks every $2$-face for each cycle ($1792$, $4608$ and $11\,520$ faces). The SHA-256 hashes of the files are listed in the repository.
+\end{proof}
+
+Together, Theorem~\ref{thm:lift} and Lemma~\ref{lem:base} give a square-free Hamiltonian cycle of $Q_n$ for every $n \ge 8$, since every such $n$ is $8$, $9$ or $10$ plus a multiple of $3$. As a sanity check, the construction was also carried out by computer for every $n \le 20$ (up to $2^{20}$ vertices), and the resulting cycles were verified directly.
+
+\paragraph{How the base pairs were found.} Starting from a square-free Hamiltonian cycle $C$ of $Q_n$, a SAT solver searched for a square-free Hamiltonian cycle $D$ avoiding the edges of $C$ (details in Section~\ref{sec:method}). In all three cases the first $D$ found already admitted three vertex-disjoint alternating $8$-cycles, which were then found by direct enumeration. The searches took $114$\,s, $59$\,s and $8$\,s for $n = 8, 9, 10$ on a laptop.
+
+\paragraph{An explicit square-free Hamiltonian cycle of $Q_8$.} Starting at vertex $0$, the $k$-th step flips bit $t_k$, where $t_1 t_2 \dots t_{256}$ is:
 \begin{center}
 \small\ttfamily
 0237214012705143503423047046042542372302712072162712652160167031\\
@@ -61,35 +100,11 @@ We describe a Hamiltonian cycle of $Q_8$ by its start vertex $0$ and its \emph{t
 0165472502634234752701241574621620365367167031631731061041651461
 \end{center}
 
-The sequence returns to $0$ after $256$ steps and visits every vertex exactly once. The number of edges in dimensions $0,\dots,7$ is $30, 38, 40, 28, 30, 30, 32, 28$. Every dimension satisfies the parity balance of \cite{SML}, and all counts are below the bound $2^{n-2} = 64$.
+\section{Dimensions $n \le 7$}\label{sec:small}
 
-For $Q_9$, again starting at vertex $0$:
+Each edge of $Q_n$ is a Boolean variable. The CNF formula $F_n$ requires that every vertex has degree exactly $2$ (at least $2$ and at most $2$ of its $n$ edges are chosen), and that, for every $2$-face, at most one edge of each opposite pair is chosen. Solutions of $F_n$ are exactly the square-free $2$-factors of $Q_n$.
 
-\begin{center}
-\small\ttfamily
-0531726541248605602847634138736205218723068405436723423165714718\\
-0720357305816572153156230481267362163863580521821701861832837435\\
-0684185624106456238632736027381357358753183061462843645135123067\\
-8576836170145027135638204362472645682041047048041756752152463568\\
-0576170314874837647237427461701648201581734035235435182785437407\\
-4874520634734561372540685623865807437453826487481476286542143764\\
-0134734625705763853245125402784538620674367125613520610735738426\\
-4870182184584685345103560865862104107347581035681038605618014351
-\end{center}
-
-Its numbers of edges in dimensions $0,\dots,8$ are $48, 54, 50, 64, 62, 60, 62, 56, 56$, and it also satisfies the parity balance in every dimension.
-
-The cycle for $Q_{10}$ ($1024$ steps) is given only in the repository, file \path{counterexamples/Q10_square_free_hamiltonian_cycle.json} (SHA-256 \texttt{34e095f8\dots aa2}). Its numbers of edges per dimension are $98, 98, 96, 104, 100, 104, 104, 100, 106, 114$, and the parity balance holds in every dimension.
-
-\paragraph{Verification.} The vertex lists are in the repository, in the directory \path{counterexamples/} (one JSON file per dimension). The standalone script \path{counterexamples/independent_check.py}, which uses only the Python standard library, checks that each is a Hamiltonian cycle. It then checks square-freeness in two independent ways: (A) for each two-face ($1792$, $4608$ and $11\,520$ in $Q_8$, $Q_9$, $Q_{10}$), at most one edge of each opposite pair is used; (B) no pair of cycle edges ($32\,640$, $130\,816$ and $523\,776$ pairs) consists of two disjoint edges whose four endpoints span a $4$-cycle. Both checks pass for all three cycles.
-
-\section{Method}
-
-Each edge of $Q_n$ is a Boolean variable. The CNF formula $F_n$ requires that (i) every vertex has degree exactly $2$, i.e.\ at least $2$ and at most $2$ of its $n$ edges are chosen, and (ii) for every $2$-face, at most one edge of each opposite pair is chosen. Solutions of $F_n$ are exactly the square-free $2$-factors of $Q_n$.
-
-To search for Hamiltonian cycles we add connectivity lazily, as in subtour elimination. When the SAT solver returns a $2$-factor with several cycles, for each cycle with vertex set $S$ we add the clause ``some edge between $S$ and $V \setminus S$ is chosen''. Every Hamiltonian cycle satisfies all such clauses. For $n = 8$, with the symmetry-breaking units ``vertex $0$ uses edges $\{0,1\}$ and $\{0,2\}$'', CaDiCaL~\cite{cadical} (via PySAT~\cite{pysat}) found the cycle above after $56$ cuts in $54$\,s on a laptop; for $n = 9$ and $n = 10$ it needed $39$ cuts in $113$\,s and $50$ cuts in $148$\,s.
-
-For Theorem~\ref{thm:twofactors}, $F_n$ is already unsatisfiable without any cut. For $3 \le n \le 7$ we gave $F_n$ \emph{without} symmetry-breaking units to kissat~\cite{kissat}, which reported UNSAT and produced DRAT proofs; all were verified by \texttt{drat-trim}~\cite{dratt} (Table~\ref{tab:cert}). The certificates therefore depend only on the correctness of the formulas $F_n$, which are short to generate; \texttt{cnf\_search.py --check} compares a file with the encoding, and the SHA-256 hashes of the files are listed in the repository. As an independent cross-check, CP-SAT without symmetry breaking also reports unsatisfiability for $3 \le n \le 7$. For $n = 2$ the only $2$-factor is $Q_2$ itself, a $2$-face.
+For $n = 2$ the only $2$-factor is $Q_2$ itself, a $2$-face. For $3 \le n \le 7$, $F_n$ is unsatisfiable. We gave $F_n$, \emph{without} any symmetry-breaking clauses, to kissat~\cite{kissat}, which produced DRAT proofs; all were verified by \texttt{drat-trim}~\cite{dratt} (Table~\ref{tab:cert}). The certificates therefore depend only on the correctness of $F_n$, which is short to generate and can be compared with the published SHA-256 hashes. As a cross-check, CP-SAT without symmetry breaking also reports unsatisfiability for $3 \le n \le 7$. This confirms the cases $n \le 7$ of \cite{SML} by an independent method; we have not checked the proof given in \cite{SML}.
 
 \begin{table}[h]
 \centering
@@ -101,23 +116,28 @@ $n$ & clauses of $F_n$ & kissat time & DRAT proof \\ \hline
 6 & 2144 & $<0.1$\,s & $0.1$\,MB \\
 7 & 6720 & $95$\,s & $356$\,MB \\
 \end{tabular}
-\caption{Certificates for Theorem~\ref{thm:twofactors}, without symmetry breaking. All verified by \texttt{drat-trim}.}
+\caption{Certificates that $Q_n$ has no square-free $2$-factor, without symmetry breaking. All verified by \texttt{drat-trim}.}
 \label{tab:cert}
 \end{table}
 
-\paragraph{Reproducibility.} Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15, kissat 4.0.4 and \texttt{drat-trim} at commit \texttt{2e3b2dc}. Code, data and file hashes are in the repository; the certificate files are archived with the release.
+\section{Method and reproducibility}\label{sec:method}
+
+The square-free Hamiltonian cycles used as starting points were found with $F_n$ plus connectivity added lazily: when the solver returns a $2$-factor with several cycles, for each cycle with vertex set $S$ we add the clause ``some edge between $S$ and $V \setminus S$ is chosen''. We used CaDiCaL~\cite{cadical} via PySAT~\cite{pysat}. For $n = 8, 9, 10$ this took $56$, $39$ and $50$ cuts, in $54$, $113$ and $148$\,s.
+
+Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15, kissat 4.0.4 and \texttt{drat-trim} at commit \texttt{2e3b2dc}. Code, data, certificates and file hashes are in the repository.
 
 \section{Open questions}
 
 \begin{enumerate}
-\item Does $Q_n$ have a square-free Hamiltonian cycle for every $n \ge 11$? A construction that builds a cycle for $Q_{n+1}$ from one for $Q_n$ would settle this.
-\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$? For $n = 3, 4$ the exact values are $6$ and $12$. Heuristic search gives the upper bounds $16, 19$ for $n = 5, 6$, and for $n = 7$ the answer is at least $1$ by Theorem~\ref{thm:twofactors}.
+\item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? The SAT solver needs no connectivity argument and finds the contradiction quickly, which suggests a short local argument.
+\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? For $n = 3, 4$ it is $6$ and $12$; for $n = 5, 6$ heuristic search gives the upper bounds $16$ and $19$.
+\item Square-free Hamiltonian cycles of $Q_8$ with the half-turn symmetry $v \mapsto \bar v$ exist. Is there a direct construction with such symmetries for all $n \ge 8$?
 \end{enumerate}
 
-\paragraph{Acknowledgements.} The search code was written with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.
+\paragraph{Acknowledgements.} The search code and parts of the arguments were developed with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.
 
 \begin{thebibliography}{9}
-\bibitem{SML} F.~Sagols and G.~Morales-Luna, \emph{Parity balance of the $i$-th dimension edges in Hamiltonian cycles of the hypercube}, arXiv:1009.3304.
+\bibitem{SML} F.~Sagols and G.~Morales-Luna, \emph{Parity balance of the $i$-th dimension edges in Hamiltonian cycles of the hypercube}, arXiv:1009.3304, 2010.
 \bibitem{kissat} A.~Biere, K.~Fazekas, M.~Fleury, M.~Heisinger, \emph{CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020}, Proc.\ SAT Competition 2020.
 \bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, \emph{CaDiCaL 2.0}, CAV 2024.
 \bibitem{pysat} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, \emph{PySAT: A Python toolkit for prototyping with SAT oracles}, SAT 2018.

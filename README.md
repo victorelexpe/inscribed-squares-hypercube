@@ -1,15 +1,15 @@
 # Inscribed squares in Hamiltonian cycles of the hypercube
 
-Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) conjectured that *every Hamiltonian cycle of the hypercube \(Q_n\) contains the two opposite edges of some 4-cycle* (an inscribed square). This repository contains counterexamples in dimensions 8, 9 and 10 and certificates for dimensions up to 7.
+Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) conjectured that *every Hamiltonian cycle of the hypercube \(Q_n\) contains the two opposite edges of some 4-cycle* (an inscribed square). This repository shows that the conjecture holds exactly for \(n \le 7\): certificates for \(n \le 7\), and a construction with proof for every \(n \ge 8\).
 
 ## Result
+
+**Theorem.** For \(n \ge 2\), \(Q_n\) has a square-free Hamiltonian cycle **if and only if \(n \ge 8\)**. So the conjecture holds exactly for \(2 \le n \le 7\).
 
 | n | Conjecture | Evidence |
 |---|---|---|
 | 2–7 | **true** | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
-| **8, 9, 10** | **false** | Explicit square-free Hamiltonian cycles in [`counterexamples/`](counterexamples) |
-| ≥ 11, n ≡ 2 (mod 3) | **false** | Theorem S lifts a base pair of Q_8 to every n = 8 + 3k ([construction](docs/CONSTRUCTION.md)); computer-checked up to n = 20 |
-| other n ≥ 11 | open | Needs base pairs for n = 9, 10 |
+| **≥ 8** | **false** | Theorem S lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf) and [CONSTRUCTION.md](docs/CONSTRUCTION.md)); base pairs for n = 8, 9, 10 in [`data/`](data). Explicit cycles for n = 8, 9, 10 in [`counterexamples/`](counterexamples); the construction is computer-checked for every n ≤ 20 |
 
 Note: [`paper/note.pdf`](paper/note.pdf). All numbers: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -20,7 +20,8 @@ No dependencies, standard library only:
 ```bash
 python counterexamples/independent_check.py counterexamples/*.json
 python counterexamples/independent_check.py data/square_free_2factor_*.json   # square-free 2-factors
-python counterexamples/check_base_pair.py data/base_pair_Q8.json             # base pair for Theorem S
+python counterexamples/check_base_pair.py data/base_pair_Q*.json             # base pairs for Theorem S
+python construct.py data/base_pair_Q8.json --up-to 20                        # lift and re-verify
 ```
 
 It checks that each cycle is Hamiltonian, then checks every 2-face of the cube, and every pair of cycle edges against the literal definition.

@@ -1,5 +1,7 @@
 # Results
 
+**Main theorem:** \(Q_n\) has a square-free Hamiltonian cycle iff \(n \ge 8\) (for \(n \ge 2\)). For n ≥ 8 the proof is Theorem S in [CONSTRUCTION.md](CONSTRUCTION.md) plus the base pairs in `data/`; the sections below give the explicit examples and certificates.
+
 All results from 2026-11-26, computed on a MacBook Pro (M1 Pro); see [CERTIFICATES.md](CERTIFICATES.md) for versions and file hashes.
 
 ## Definitions
