@@ -16,6 +16,12 @@ import json
 import sys
 
 
+def require(cond, msg="check failed"):
+    """Like assert, but not removed by `python -O`."""
+    if not cond:
+        sys.exit(f"FAILED: {msg}")
+
+
 def hd(a, b):
     return bin(a ^ b).count("1")
 
@@ -29,15 +35,15 @@ def check(path):
     print(f"{path}: n = {n}, {kind}")
 
     verts = [v for c in cycles for v in c]
-    assert sorted(verts) == list(range(N)), "vertices are not covered exactly once"
+    require(sorted(verts) == list(range(N)), "vertices are not covered exactly once")
     E = set()
     for c in cycles:
-        assert len(c) >= 4, "a cycle needs at least 4 vertices"
+        require(len(c) >= 4, "a cycle needs at least 4 vertices")
         for i in range(len(c)):
             a, b = c[i], c[(i + 1) % len(c)]
-            assert hd(a, b) == 1, "consecutive vertices are not adjacent"
+            require(hd(a, b) == 1, "consecutive vertices are not adjacent")
             E.add(frozenset((a, b)))
-    assert len(E) == N, "repeated edge"
+    require(len(E) == N, "repeated edge")
     print(f"  OK: {N} vertices covered exactly once, {N} hypercube edges, every vertex of degree 2")
 
     faces = bad_a = 0
@@ -52,7 +58,7 @@ def check(path):
             if frozenset((a, d)) in E and frozenset((b, c)) in E:
                 bad_a += 1
     expected = 2 ** (n - 2) * n * (n - 1) // 2
-    assert faces == expected
+    require(faces == expected)
     print(f"  Method A: {faces} faces checked, inscribed squares: {bad_a}")
 
     bad_b = 0

@@ -14,6 +14,12 @@ import json
 import sys
 
 
+def require(cond, msg="check failed"):
+    """Like assert, but not removed by `python -O`."""
+    if not cond:
+        sys.exit(f"FAILED: {msg}")
+
+
 def hd(a, b):
     return bin(a ^ b).count("1")
 
@@ -24,16 +30,16 @@ def edges(cyc):
 
 def check_cycle(cyc, n, name):
     N = 2 ** n
-    assert sorted(cyc) == list(range(N)), f"{name}: not a permutation of the vertices"
-    assert all(hd(cyc[i], cyc[(i + 1) % N]) == 1 for i in range(N)), f"{name}: non-adjacent step"
+    require(sorted(cyc) == list(range(N)), f"{name}: not a permutation of the vertices")
+    require(all(hd(cyc[i], cyc[(i + 1) % N]) == 1 for i in range(N)), f"{name}: non-adjacent step")
     E = edges(cyc)
     for v in range(N):
         for i, j in itertools.combinations(range(n), 2):
             if v >> i & 1 or v >> j & 1:
                 continue
             a, b, c, d = v, v ^ (1 << i), v ^ (1 << i) ^ (1 << j), v ^ (1 << j)
-            assert not (frozenset((a, b)) in E and frozenset((d, c)) in E), f"{name}: inscribed square"
-            assert not (frozenset((a, d)) in E and frozenset((b, c)) in E), f"{name}: inscribed square"
+            require(not (frozenset((a, b)) in E and frozenset((d, c)) in E), f"{name}: inscribed square")
+            require(not (frozenset((a, d)) in E and frozenset((b, c)) in E), f"{name}: inscribed square")
     print(f"  {name}: Hamiltonian cycle of Q_{n}, no inscribed square")
     return E
 
@@ -43,17 +49,17 @@ def main(path):
     n, C, D, walks = d["n"], d["C"], d["D"], d["walks"]
     print(f"{path}: n = {n}")
     EC, ED = check_cycle(C, n, "C"), check_cycle(D, n, "D")
-    assert not EC & ED, "C and D share an edge"
+    require(not EC & ED, "C and D share an edge")
     print("  C and D are edge-disjoint")
-    assert len(walks) == 3
+    require(len(walks) == 3)
     for w in walks:
-        assert len(w) == 8 and len(set(w)) == 8
+        require(len(w) == 8 and len(set(w)) == 8)
         for k in range(8):
             e = frozenset((w[k], w[(k + 1) % 8]))
-            assert hd(w[k], w[(k + 1) % 8]) == 1
-            assert e in (EC if k % 2 == 0 else ED), "walk does not alternate C, D"
+            require(hd(w[k], w[(k + 1) % 8]) == 1)
+            require(e in (EC if k % 2 == 0 else ED), "walk does not alternate C, D")
     for a, b in itertools.combinations(walks, 2):
-        assert not set(a) & set(b), "walks are not vertex-disjoint"
+        require(not set(a) & set(b), "walks are not vertex-disjoint")
     print("  three vertex-disjoint alternating 8-cycles")
     print("  VERDICT: VALID BASE PAIR")
 

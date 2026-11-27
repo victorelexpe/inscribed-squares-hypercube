@@ -37,7 +37,7 @@ Unsatisfiable \(F_n\) means no square-free 2-factor, hence no square-free Hamilt
 
 The full proof is in the note. These are the steps where an error would most likely hide.
 
-1. [ ] **Setup:** \(Q_{n+3} = Q_n \times Q_3\), and \(g_0 \dots g_7\) is a Hamiltonian cycle of \(Q_3\), e.g. 0,1,3,2,6,7,5,4. Check that \(|g_k| \equiv k \pmod 2\); this uses that \(Q_3\) is bipartite.
+1. [ ] **Setup:** \(Q_{n+3} = Q_n \times Q_3\), and \(g_0 \dots g_7\) is a Hamiltonian cycle of \(Q_3\) with \(g_0 = 0\), e.g. 0,1,3,2,6,7,5,4. Check that \(|g_k| \equiv k \pmod 2\); this uses \(g_0 = 0\) and that each step flips one bit.
 2. [ ] **Labelling:** \(y_k = w_{k+1}\), so \(y_{k-1}y_k = w_k w_{k+1}\). This edge is in C for even k and in D for odd k, i.e. in \(C_k\), the cycle used in copy \(g_k\).
 3. [ ] **Paths:** removing one edge \(\{y_{k-1}, y_k\}\) from the Hamiltonian cycle \(C_k\) leaves a Hamiltonian path of \(Q_n\) with exactly those ends.
 4. [ ] **Hamiltonicity of C′:** the paths are joined by the crossing edges \((y_k, g_k)(y_k, g_{k+1})\). Check that path k ends at \(y_k\), path k+1 starts at \(y_k\), and the last crossing returns to the start of path 0.

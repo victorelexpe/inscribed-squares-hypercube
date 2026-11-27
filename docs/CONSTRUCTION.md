@@ -47,7 +47,7 @@ A **base pair** in \(Q_n\) is \((C, D, W_1, W_2, W_3)\) where \(C, D\) are edge-
 
 **Theorem.** If \(Q_n\) has a base pair, so does \(Q_{n+3}\). Hence, if \(Q_8\), \(Q_9\) and \(Q_{10}\) have base pairs, then \(Q_n\) has a square-free Hamiltonian cycle for **every** \(n \ge 8\).
 
-*Proof.* Write \(Q_{n+3} = Q_n \times Q_3\), with copies \(Q_n \times \{g\}\), and fix a Gray cycle \(g_0, \dots, g_7\) of \(Q_3\). Consecutive \(g_k\) differ in one bit, and \(k\) and \(|g_k|\) have the same parity. Let \(C_k = C\) for even k and \(C_k = D\) for odd k. With \(W_1 = w_0\dots w_7\), put \(y_k = w_{k+1}\) (indices mod 8). Then \(y_{k-1}y_k = w_k w_{k+1} \in C_k\), so \(P_k = C_k - y_{k-1}y_k\) is a Hamiltonian path of \(Q_n\) from \(y_{k-1}\) to \(y_k\).
+*Proof.* Write \(Q_{n+3} = Q_n \times Q_3\), with copies \(Q_n \times \{g\}\), and fix a Gray cycle \(g_0, \dots, g_7\) of \(Q_3\) with \(g_0 = 0\) (e.g. 0,1,3,2,6,7,5,4). Consecutive \(g_k\) differ in one bit and \(|g_0| = 0\), so \(k\) and \(|g_k|\) have the same parity. Let \(C_k = C\) for even k and \(C_k = D\) for odd k. With \(W_1 = w_0\dots w_7\), put \(y_k = w_{k+1}\) (indices mod 8). Then \(y_{k-1}y_k = w_k w_{k+1} \in C_k\), so \(P_k = C_k - y_{k-1}y_k\) is a Hamiltonian path of \(Q_n\) from \(y_{k-1}\) to \(y_k\).
 
 Let \(C'\) be: \(P_0\) in copy \(g_0\), the edge \((y_0,g_0)(y_0,g_1)\), \(P_1\) in copy \(g_1\), and so on up to \(P_7\) and the edge \((y_7,g_7)(y_7,g_0)\). It is a Hamiltonian cycle of \(Q_{n+3}\). A 2-face of \(Q_{n+3}\) is spanned by two directions, and there are three cases:
 
