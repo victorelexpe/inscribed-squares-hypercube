@@ -1,0 +1,77 @@
+# Reviewer's guide
+
+This page is for someone checking the result:
+
+> For \(n \ge 2\), \(Q_n\) has a Hamiltonian cycle with no inscribed square **if and only if** \(n \ge 8\).
+
+The proof has three parts. Each can be checked on its own, and each is listed with the specific claims worth checking.
+
+| Part | Type | Where |
+|---|---|---|
+| A. No square-free 2-factor for \(n \le 7\) | computer, certified | [CERTIFICATES.md](CERTIFICATES.md), `cnf_search.py` |
+| B. Theorem S: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper | [paper/note.pdf](../paper/note.pdf), §2 |
+| C. Base pairs for \(n = 8, 9, 10\) | finite data | `data/base_pair_Q*.json` |
+
+B and C together give every \(n \ge 8\), since every \(n \ge 8\) is 8, 9 or 10 plus a multiple of 3.
+
+## 0. Definitions
+
+- [ ] An *inscribed square* is a 2-face of \(Q_n\) whose two edges of **one** opposite pair both belong to the cycle. This matches Sagols and Morales-Luna's "straight or twisted square": both count, whatever the direction of traversal.
+- [ ] A *base pair* (Definition 2 of the note) is: two **edge-disjoint** square-free Hamiltonian cycles \(C, D\), plus three **pairwise vertex-disjoint** 8-cycles whose edges alternate C, D, C, D, …
+
+## A. Dimensions n ≤ 7 (certificates)
+
+What to check is that the formula \(F_n\) says what it claims; the DRAT proofs then do the rest.
+
+- [ ] **Variables:** one per edge of \(Q_n\).
+- [ ] **At least 2 edges per vertex:** for each vertex and each \(j\), a clause with all incident edges except the j-th. Together these say that no \(n-1\) of the n edges are all false.
+- [ ] **At most 2 edges per vertex:** \(\lnot a \lor \lnot b \lor \lnot c\) for every triple of incident edges.
+- [ ] **No inscribed square:** for every face and each opposite pair, \(\lnot x \lor \lnot y\).
+- [ ] **No symmetry-breaking clauses** in the `--no-symmetry` formulas.
+- [ ] Regenerate the formula and compare its SHA-256 with [CERTIFICATES.md](CERTIFICATES.md); check the DRAT proof with `drat-trim`.
+- [ ] \(n = 2\): the only 2-factor of \(Q_2\) is the 4-cycle itself.
+
+Unsatisfiable \(F_n\) means no square-free 2-factor, hence no square-free Hamiltonian cycle.
+
+## B. Theorem S (n → n + 3)
+
+The full proof is in the note. These are the steps where an error would most likely hide.
+
+1. [ ] **Setup:** \(Q_{n+3} = Q_n \times Q_3\), and \(g_0 \dots g_7\) is a Hamiltonian cycle of \(Q_3\), e.g. 0,1,3,2,6,7,5,4. Check that \(|g_k| \equiv k \pmod 2\); this uses that \(Q_3\) is bipartite.
+2. [ ] **Labelling:** \(y_k = w_{k+1}\), so \(y_{k-1}y_k = w_k w_{k+1}\). This edge is in C for even k and in D for odd k, i.e. in \(C_k\), the cycle used in copy \(g_k\).
+3. [ ] **Paths:** removing one edge \(\{y_{k-1}, y_k\}\) from the Hamiltonian cycle \(C_k\) leaves a Hamiltonian path of \(Q_n\) with exactly those ends.
+4. [ ] **Hamiltonicity of C′:** the paths are joined by the crossing edges \((y_k, g_k)(y_k, g_{k+1})\). Check that path k ends at \(y_k\), path k+1 starts at \(y_k\), and the last crossing returns to the start of path 0.
+5. [ ] **Every 2-face is covered:** the face types are QnQn, QnQ3 and Q3Q3.
+6. [ ] **QnQ3 faces, first pair:** the same \(Q_n\)-edge in copies \(g\) and \(g \oplus e_i\). These copies have opposite parity, so one uses C and the other D, and \(C \cap D = \emptyset\).
+7. [ ] **QnQ3 faces, second pair:** two crossing edges between the same two copies. C′ has exactly one crossing edge per consecutive pair of the Gray cycle, and the 8 pairs are distinct edges of \(Q_3\).
+8. [ ] **Q3Q3 faces:** both opposite pairs are crossing edges at one vertex \(u\). Crossings of C′ are only at \(y_0..y_7\), which are distinct because \(W_1\) is a cycle.
+9. [ ] **D′:** roles of C and D swapped, using \(W_2\) and \(z_k = w'_k\). Check that \(z_{k-1}z_k\) lies in D for even k and in C for odd k.
+10. [ ] **C′ ∩ D′ = ∅:** inside a copy, one is in C and the other in D. Crossings are at vertices of \(W_1\) and \(W_2\), which are disjoint. Could a crossing edge of C′ coincide with one of D′? Only at a common vertex, which would contradict \(W_1 \cap W_2 = \emptyset\).
+11. [ ] **New 8-cycles:** copies of \(W_3\) in \(g_0, g_1, g_2\).
+    - Check the alternation: in odd copies, start the labelling one step later.
+    - Check that none of their edges was removed: \(W_3\) is disjoint from \(W_1, W_2\), and only edges of \(W_1, W_2\) are removed.
+    - Check that the three copies are vertex-disjoint (they lie in different copies).
+
+**Empirical support** (not a substitute for checking the proof):
+
+- `tests/test_construction.py` lifts a base pair of \(Q_6\) whose cycles do have squares, and checks that every inscribed square of the lifted cycles stays inside a single copy. Cases 6–8 above say exactly that.
+- `construct.py` applies the construction for every n ≤ 20 and re-verifies the output.
+
+## C. Base pairs for n = 8, 9, 10
+
+```bash
+python counterexamples/check_base_pair.py data/base_pair_Q8.json data/base_pair_Q9.json data/base_pair_Q10.json
+```
+
+The script uses only the Python standard library. It checks:
+- both cycles are Hamiltonian;
+- every 2-face, for square-freeness;
+- edge-disjointness of C and D;
+- alternation and disjointness of the three 8-cycles.
+
+Hashes are in [CERTIFICATES.md](CERTIFICATES.md).
+
+## Known limits
+
+- Part A relies on the correctness of kissat's output **as checked by drat-trim**, and on the formula being right (step A).
+- Part B was written with the help of an AI assistant and **has not yet been reviewed by an independent mathematician**. This guide exists for that review.

@@ -50,6 +50,6 @@ python sat_search.py --n 7 --depth 10 --shard 0/1     # independent CP-SAT check
 | `data/` | Square-free 2-factors of Q_8, Q_9, Q_10; half-turn symmetric square-free cycles of Q_8, Q_9 |
 | `paper/` | Note (LaTeX + PDF) |
 | `tests/` | pytest suite |
-| `docs/` | [Results](docs/RESULTS.md) · [Certificates](docs/CERTIFICATES.md) · [Towards every n ≥ 8](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |
+| `docs/` | [Results](docs/RESULTS.md) · [Reviewer's guide](docs/REVIEW.md) · [Certificates](docs/CERTIFICATES.md) · [Towards every n ≥ 8](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md) |
 
 The exploratory work (heuristic search, LLM agents for lemmas) lives in [hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares).
