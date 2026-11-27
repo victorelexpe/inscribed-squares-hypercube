@@ -36,7 +36,7 @@ Counterexamples:
 - `data/counterexamples/Q9.json`: `dbf024b5c1d2267e7f3a2d64c407c03c4ef2eab865e6af1d8523961c54ea514e`
 - `data/counterexamples/Q10.json`: `34e095f828457f9e441cf3851e1be2fc8d82f324f6e285a356a0d615e0878aa2`
 
-Base pairs (Theorem S), checked by `verify/check_base_pair.py`:
+Base pairs (lifting theorem), checked by `verify/check_base_pair.py`:
 - `data/base_pairs/Q8.json`: `37a1182c7760154efe93552d4ab44f9fe600e75b1663ed6c3739cedb2acaec55`
 - `data/base_pairs/Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
 - `data/base_pairs/Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`

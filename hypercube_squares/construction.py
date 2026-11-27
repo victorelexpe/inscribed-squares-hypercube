@@ -1,10 +1,10 @@
 """
-Construction S: from a base pair in Q_n to a base pair in Q_(n+3).
+Lifting construction: from a base pair in Q_n to a base pair in Q_(n+3).
 
 A base pair (C, D, W1, W2, W3) consists of two edge-disjoint square-free
 Hamiltonian cycles C, D of Q_n and three pairwise vertex-disjoint 8-cycles
 W = w0..w7 whose edges alternate: w0w1, w2w3, w4w5, w6w7 in C and the other
-four in D. See docs/CONSTRUCTION.md (Theorem S) for the proof.
+four in D. See docs/CONSTRUCTION.md (lifting theorem) for the proof.
 
 Q_(n+3) is split into 8 copies of Q_n, one for each g in Q_3, visited along
 the Gray cycle G = 0,1,3,2,6,7,5,4. Vertex (u, g) is the integer u | g << n.

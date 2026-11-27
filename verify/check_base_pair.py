@@ -1,4 +1,4 @@
-"""Standalone check of a base pair for Theorem S (standard library only).
+"""Standalone check of a base pair for the lifting theorem (standard library only).
 
 Usage: python verify/check_base_pair.py FILE.json
 

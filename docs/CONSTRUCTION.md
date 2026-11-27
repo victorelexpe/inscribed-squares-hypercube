@@ -1,6 +1,6 @@
 # Towards every n ≥ 8
 
-**Goal:** prove that \(Q_n\) has a square-free Hamiltonian cycle for every \(n \ge 8\). Status: **proved for every \(n \ge 8\)** (Theorem S + base pairs for n = 8, 9, 10). The proof of Theorem S still needs independent review.
+**Goal:** prove that \(Q_n\) has a square-free Hamiltonian cycle for every \(n \ge 8\). Status: **proved for every \(n \ge 8\)** (lifting theorem + base pairs for n = 8, 9, 10). The proof of the lifting theorem still needs independent review.
 
 This page separates what is **proved** (on paper, below) from what is **observed** (by computer, with the command that reproduces it).
 
@@ -41,7 +41,7 @@ If a Hamiltonian cycle \(C\) of \(Q_n\), \(n \ge 2\), is invariant under the com
 
 **Lemma 3b (translations).** More generally, if a Hamiltonian cycle is invariant under \(v \mapsto v \oplus m\) with \(|m| \ge 2\), the translation acts as a half-turn. The same argument as Lemma 3 applies: an edge \(\{v, v \oplus m\}\) needs \(|m| = 1\). Hence \(|m|\) must be even, and by Lemma 2, \(|m| \ge 4\). For odd \(n\) the natural candidate is the complement of all but one coordinate (\(|m| = n - 1\)).
 
-### Theorem S (from n to n + 3)
+### Lifting theorem (from n to n + 3; Theorem 2 of the note)
 
 A **base pair** in \(Q_n\) is \((C, D, W_1, W_2, W_3)\) where \(C, D\) are edge-disjoint square-free Hamiltonian cycles of \(Q_n\) and \(W_1, W_2, W_3\) are pairwise vertex-disjoint 8-cycles \(w_0 w_1 \dots w_7\) whose edges alternate: \(w_0w_1, w_2w_3, w_4w_5, w_6w_7 \in C\) and \(w_1w_2, w_3w_4, w_5w_6, w_7w_0 \in D\).
 
@@ -92,7 +92,7 @@ and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
 
 ## Base pairs found
 
-| n | Base pair | Consequence (Theorem S) |
+| n | Base pair | Consequence (lifting theorem) |
 |---|---|---|
 | 8 | **found** (`hypercube_squares/pairs.py`, 114 s), [`data/base_pairs/Q8.json`](../data/base_pairs/Q8.json), checked by `verify/check_base_pair.py` | square-free Hamiltonian cycles for **n = 8, 11, 14, 17, …** (n ≡ 2 mod 3); lifted and verified by computer up to Q_20 |
 | 9 | **found** (59 s), [`data/base_pairs/Q9.json`](../data/base_pairs/Q9.json) | **n = 9, 12, 15, 18, …**; verified up to Q_18 |
@@ -103,5 +103,5 @@ and edges per dimension 34, 26, 34, 34, 34, 34, 26, 34.
 ```bash
 python -m hypercube_squares.pairs data/counterexamples/Q8.json      # search a base pair from a square-free cycle
 python verify/check_base_pair.py data/base_pairs/*.json             # check the base pairs (standard library only)
-python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 20   # apply Theorem S and re-verify
+python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 20   # apply the lifting theorem and re-verify
 ```

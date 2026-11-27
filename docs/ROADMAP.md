@@ -12,7 +12,7 @@
 - [ ] Contact the authors of arXiv:1009.3304
 - [ ] Submit the note to arXiv (math.CO); attach the certificate files to a GitHub release
 
-## 2. Every n ≥ 8 — ✅ done (pending review of Theorem S)
+## 2. Every n ≥ 8 — ✅ done (pending review of the lifting theorem)
 
 Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 
@@ -22,10 +22,10 @@ Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 - [x] Splitting lemma, no-naive-doubling corollary, small-translation and antipodal lemmas (proved, [CONSTRUCTION.md](CONSTRUCTION.md))
 - [x] Antipodal square-free cycle of Q_8 (sequence S S)
 - [ ] Antipodal / symmetric cycles for n = 9, 10, 11 (`hypercube_squares/symmetric.py`)
-- [x] Construction S with proof: a base pair in Q_n gives one in Q_(n+3) ([CONSTRUCTION.md](CONSTRUCTION.md))
+- [x] Lifting construction with proof: a base pair in Q_n gives one in Q_(n+3) ([CONSTRUCTION.md](CONSTRUCTION.md))
 - [x] Base pair for n = 8 → every n ≡ 2 (mod 3), n ≥ 8
 - [x] Base pairs for n = 9, 10 → **every n ≥ 8** (2026-11-27)
-- [ ] Independent review of the proof of Theorem S
+- [ ] Independent review of the proof of the lifting theorem
 
 ## 3. Data
 

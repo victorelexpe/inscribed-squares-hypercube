@@ -23,6 +23,9 @@
 Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We show that the conjecture fails for every $n \ge 8$. We give a construction that turns a suitable pair of edge-disjoint square-free Hamiltonian cycles of $Q_n$ into such a pair for $Q_{n+3}$, and we find the required pairs for $n = 8, 9, 10$ by a SAT search; they are certified by a short independent check. We also show that for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free, which strengthens the known positive cases; for $3 \le n \le 7$ this is certified by DRAT proofs.
 \end{abstract}
 
+\noindent\textbf{Keywords:} hypercube, Hamiltonian cycle, inscribed square, Gray code, SAT, DRAT.\\
+\textbf{MSC 2020:} 05C45, 05C38, 68R10.
+
 \section{Introduction}
 
 The vertices of $Q_n$ are the integers $0,\dots,2^n-1$, two of them adjacent when their binary expansions differ in exactly one bit; $e_i = 2^i$ and $\oplus$ is bitwise XOR. A $2$-face of $Q_n$ is a $4$-cycle $v,\ v\oplus e_i,\ v\oplus e_i\oplus e_j,\ v\oplus e_j$ with $i \ne j$; its edges form two pairs of \emph{opposite} edges.
@@ -41,7 +44,7 @@ The authors proved it for $n \le 7$ and remarked that computer experiments sugge
 Let $n \ge 2$. $Q_n$ has a square-free Hamiltonian cycle if and only if $n \ge 8$. Moreover, for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free.
 \end{theorem}
 
-The ``only if'' part and its strengthening to $2$-factors are computational (Section~\ref{sec:small}). For the ``if'' part, Theorem~\ref{thm:lift} lifts a \emph{base pair} (Definition~\ref{def:base}) from $Q_n$ to $Q_{n+3}$, and Section~\ref{sec:base} gives base pairs for $n = 8, 9, 10$. The contrast with $2$-factors is sharp: square-free $2$-factors exist for $n = 8, 9, 10$, so up to $n = 7$ connectivity plays no role, while from $n = 8$ on square-free cycles exist.
+The ``only if'' part and its strengthening to $2$-factors are computational (Section~\ref{sec:small}). For the ``if'' part, the lifting theorem (Theorem~\ref{thm:lift}) lifts a \emph{base pair} (Definition~\ref{def:base}) from $Q_n$ to $Q_{n+3}$, and Section~\ref{sec:base} gives base pairs for $n = 8, 9, 10$. The contrast with $2$-factors is sharp: square-free $2$-factors exist for $n = 8, 9, 10$, so up to $n = 7$ connectivity plays no role, while from $n = 8$ on square-free cycles exist.
 
 \section{From $n$ to $n+3$}
 
@@ -50,7 +53,7 @@ A \emph{base pair} in $Q_n$ is a tuple $(C, D, W_1, W_2, W_3)$ where $C$ and $D$
 \[ w_0w_1,\ w_2w_3,\ w_4w_5,\ w_6w_7 \in C \quad\text{and}\quad w_1w_2,\ w_3w_4,\ w_5w_6,\ w_7w_0 \in D. \]
 \end{definition}
 
-\begin{theorem}\label{thm:lift}
+\begin{theorem}[Lifting theorem]\label{thm:lift}
 If $Q_n$ has a base pair, then so does $Q_{n+3}$.
 \end{theorem}
 
@@ -74,7 +77,7 @@ Write $Q_{n+3} = Q_n \times Q_3$ and call $Q_n \times \{g\}$ the \emph{copy} $g$
 \end{proof}
 
 \begin{remark}
-Joining copies of edge-disjoint Hamiltonian cycles along a cycle of a product is a standard tool, for instance in decompositions of hypercubes into Hamiltonian cycles. What the proof adds is the square-freeness bookkeeping. One cannot use two copies only ($Q_{n+1} = Q_n \times Q_1$): the two crossing edges would then be at the ends of a removed edge, hence adjacent, and would form an inscribed square.
+Joining copies of edge-disjoint Hamiltonian cycles along a cycle of a product is a standard tool; Aubert and Schneider used it to decompose $Q_n$, for even $n$, into Hamiltonian cycles~\cite{AS}. What the proof adds is the square-freeness bookkeeping. One cannot use two copies only ($Q_{n+1} = Q_n \times Q_1$): the two crossing edges would then be at the ends of a removed edge, hence adjacent, and would form an inscribed square.
 \end{remark}
 
 \section{Base pairs for $n = 8, 9, 10$}\label{sec:base}
@@ -139,6 +142,7 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 \paragraph{Acknowledgements.} The search code and parts of the arguments were developed with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.
 
 \begin{thebibliography}{9}
+\bibitem{AS} J.~Aubert and B.~Schneider, \emph{D\'ecomposition de la somme cart\'esienne d'un cycle et de l'union de deux cycles hamiltoniens en cycles hamiltoniens}, Discrete Math.\ \textbf{38} (1982), 7--16.
 \bibitem{SML} F.~Sagols and G.~Morales-Luna, \emph{Parity balance of the $i$-th dimension edges in Hamiltonian cycles of the hypercube}, arXiv:1009.3304, 2010.
 \bibitem{kissat} A.~Biere, K.~Fazekas, M.~Fleury, M.~Heisinger, \emph{CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020}, Proc.\ SAT Competition 2020.
 \bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, \emph{CaDiCaL 2.0}, CAV 2024.

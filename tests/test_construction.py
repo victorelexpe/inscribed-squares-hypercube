@@ -56,7 +56,7 @@ def test_lift_structure_and_that_squares_never_cross_copies():
     for w in W2:  # new walks alternate C', D'
         for k in range(8):
             assert construct.ek(w[k], w[(k + 1) % 8]) in (EC2 if k % 2 == 0 else ED2)
-    # Theorem S, cases (b) and (c): every inscribed square of C' or D' lies inside one copy
+    # Lifting theorem, cases (b) and (c): every inscribed square of C' or D' lies inside one copy
     # and uses only directions < n (the base cycles here are not square-free, so squares exist).
     mask = (1 << n) - 1
     for cyc in (C2, D2):

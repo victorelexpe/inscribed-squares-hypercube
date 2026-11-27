@@ -9,7 +9,7 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 | n | Conjecture | Evidence |
 |---|---|---|
 | 2–7 | **true** | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
-| **≥ 8** | **false** | Theorem S lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf)); base pairs for n = 8, 9, 10 in [`data/base_pairs/`](data/base_pairs). Computer-checked for every n ≤ 20 |
+| **≥ 8** | **false** | The lifting theorem (Theorem 2 of the note) lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf)); base pairs for n = 8, 9, 10 in [`data/base_pairs/`](data/base_pairs). Computer-checked for every n ≤ 20 |
 
 Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles**.
 
@@ -21,7 +21,7 @@ The scripts in `verify/` use only the Python standard library and import nothing
 
 ```bash
 python verify/check_cycle.py data/counterexamples/*.json        # square-free Hamiltonian cycles, n = 8, 9, 10
-python verify/check_base_pair.py data/base_pairs/*.json         # base pairs for Theorem S
+python verify/check_base_pair.py data/base_pairs/*.json         # base pairs for the lifting theorem
 python verify/check_decomposition.py data/decompositions/Q8.json
 python verify/check_cycle.py data/two_factors/*.json            # square-free 2-factors, n = 8, 9, 10
 ```
@@ -45,8 +45,8 @@ hypercube_squares/   search, construction and checking code (python -m hypercube
   verifier.py        Hamiltonian cycles and inscribed squares
   cnf.py             SAT search with lazy connectivity cuts; DRAT certificates
   cpsat.py           CP-SAT search; minimum number of squares; cube-and-conquer
-  pairs.py           base pairs for Theorem S
-  construction.py    Theorem S: from Q_n to Q_(n+3)
+  pairs.py           base pairs for the lifting theorem
+  construction.py    Lifting theorem: from Q_n to Q_(n+3)
   decompose.py       square-free Hamiltonian decompositions
   symmetric.py       square-free cycles with a prescribed symmetry
 verify/              standalone checkers (standard library only)

@@ -9,7 +9,7 @@ The proof has three parts. Each can be checked on its own, and each is listed wi
 | Part | Type | Where |
 |---|---|---|
 | A. No square-free 2-factor for \(n \le 7\) | computer, certified | [CERTIFICATES.md](CERTIFICATES.md), `hypercube_squares/cnf.py` |
-| B. Theorem S: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper | [paper/note.pdf](../paper/note.pdf), §2 |
+| B. Lifting theorem: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper | [paper/note.pdf](../paper/note.pdf), §2 |
 | C. Base pairs for \(n = 8, 9, 10\) | finite data | `data/base_pairs/*.json` |
 
 B and C together give every \(n \ge 8\), since every \(n \ge 8\) is 8, 9 or 10 plus a multiple of 3.
@@ -33,7 +33,7 @@ What to check is that the formula \(F_n\) says what it claims; the DRAT proofs t
 
 Unsatisfiable \(F_n\) means no square-free 2-factor, hence no square-free Hamiltonian cycle.
 
-## B. Theorem S (n → n + 3)
+## B. Lifting theorem (n → n + 3)
 
 The full proof is in the note. These are the steps where an error would most likely hide.
 

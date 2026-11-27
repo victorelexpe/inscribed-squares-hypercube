@@ -1,5 +1,5 @@
 """
-Find a BASE PAIR for construction S (docs/CONSTRUCTION.md): two edge-disjoint
+Find a BASE PAIR for the lifting construction (docs/CONSTRUCTION.md): two edge-disjoint
 square-free Hamiltonian cycles C, D of Q_n with three pairwise vertex-disjoint
 (C,D)-alternating 8-cycles.
 
