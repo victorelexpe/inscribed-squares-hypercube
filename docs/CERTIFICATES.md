@@ -31,6 +31,9 @@ Base pairs (Theorem S), checked by `counterexamples/check_base_pair.py`:
 - `data/base_pair_Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
 - `data/base_pair_Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`
 
+Square-free Hamiltonian decomposition, checked by `counterexamples/check_decomposition.py`:
+- `data/decomposition_Q8.json`: `bb1556ae3ba6c46fff6f613528e67abb1c6b8c71869d82720c7d513ca127976b`
+
 ## Environment
 
 MacBook Pro (Apple M1 Pro), macOS 26.6.2, Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15.6755, kissat 4.0.4, drat-trim commit `2e3b2dc`.

@@ -65,6 +65,12 @@ An independent check with Hamiltonicity encoded directly (CP-SAT `AddCircuit`, c
 
 Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Explicit examples are in [`data/`](../data); check them with `counterexamples/independent_check.py`. This explains why n = 8 is the threshold: from there on, square-freeness can only fail because of connectivity, and the counterexamples for n = 8, 9, 10 show that it does not.
 
+## Square-free Hamiltonian decomposition of Q_8
+
+\(Q_8\) is the union of 4 edge-disjoint Hamiltonian cycles, **each of them square-free**: [`data/decomposition_Q8.json`](../data/decomposition_Q8.json).
+- **Found by** `decompose.py --n 8`: 29 connectivity cuts, 99 s.
+- **Verified** by `counterexamples/check_decomposition.py` (standard library only): every cycle is Hamiltonian and square-free, and together they cover all 1024 edges exactly once.
+
 ## Minimum number of inscribed squares
 
 Over all Hamiltonian cycles of \(Q_n\):
@@ -73,11 +79,11 @@ Over all Hamiltonian cycles of \(Q_n\):
 |---|---|---|---|
 | 3 | 6 | 6 | 6 |
 | 4 | 18 | 12 | 12 |
-| 5 | 50 | 16 | ≥ 13 |
+| 5 | 50 | 16 | **16** (CP-SAT, 288 s; not certified) |
 | 6 | 130 | 19 | — |
 | 7 | 322 | 35 | ≥ 1 |
 | 8 | — | 0 | 0 |
 | 9 | — | 0 | 0 |
 | 10 | — | 0 | 0 |
 
-Exact values come from `sat_search.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 the lower bound is CP-SAT's after 2 minutes.
+Exact values come from `sat_search.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 optimality was proved by CP-SAT (`sat_search.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares_Q5.json`.

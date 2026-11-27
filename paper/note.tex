@@ -100,6 +100,8 @@ Together, Theorem~\ref{thm:lift} and Lemma~\ref{lem:base} give a square-free Ham
 0165472502634234752701241574621620365367167031631731061041651461
 \end{center}
 
+\paragraph{A square-free Hamiltonian decomposition.} For even $n$, $Q_n$ decomposes into $n/2$ edge-disjoint Hamiltonian cycles. For $n = 8$ there is such a decomposition in which all four cycles are square-free. It was found with the same SAT approach (one colour per cycle, $99$\,s), is given in \path{data/decomposition_Q8.json}, and is checked by \path{counterexamples/check_decomposition.py}.
+
 \section{Dimensions $n \le 7$}\label{sec:small}
 
 Each edge of $Q_n$ is a Boolean variable. The CNF formula $F_n$ requires that every vertex has degree exactly $2$ (at least $2$ and at most $2$ of its $n$ edges are chosen), and that, for every $2$-face, at most one edge of each opposite pair is chosen. Solutions of $F_n$ are exactly the square-free $2$-factors of $Q_n$.
@@ -130,8 +132,8 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 
 \begin{enumerate}
 \item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? The SAT solver needs no connectivity argument and finds the contradiction quickly, which suggests a short local argument.
-\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? For $n = 3, 4$ it is $6$ and $12$; for $n = 5, 6$ heuristic search gives the upper bounds $16$ and $19$.
-\item Square-free Hamiltonian cycles of $Q_8$ with the half-turn symmetry $v \mapsto \bar v$ exist. Is there a direct construction with such symmetries for all $n \ge 8$?
+\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ heuristic search gives the upper bound $19$.
+\item Does $Q_n$ have a decomposition into $n/2$ square-free Hamiltonian cycles for every even $n \ge 8$? It does for $n = 8$.
 \end{enumerate}
 
 \paragraph{Acknowledgements.} The search code and parts of the arguments were developed with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.

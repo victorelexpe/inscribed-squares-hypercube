@@ -29,6 +29,10 @@ Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 
 ## 3. Data
 
+- [x] Square-free Hamiltonian decomposition of Q_8 (4 cycles)
+- [x] Minimum number of squares for n = 5: 16 (CP-SAT, uncertified)
+- [ ] Square-free decompositions for every even n ≥ 8?
+
 - [ ] Exact minimum number of inscribed squares for n = 5, 6, 7 (known: 6, 12 for n = 3, 4)
 - [ ] Count square-free Hamiltonian cycles of \(Q_8\) up to symmetry
 - [ ] Publish the sequences (OEIS)
