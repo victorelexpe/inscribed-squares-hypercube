@@ -86,4 +86,4 @@ Over all Hamiltonian cycles of \(Q_n\):
 | 9 | — | 0 | 0 |
 | 10 | — | 0 | 0 |
 
-Exact values come from `hypercube_squares/cpsat.py --minimize`. "Best found" values for n = 5–7 come from a simulated-annealing search kept in the exploratory repository ([hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares)). For n = 5 optimality was proved by CP-SAT (`hypercube_squares/cpsat.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares/Q5.json`.
+Exact values come from `hypercube_squares/cpsat.py --minimize`. "Best found" values for n = 6, 7 come from a simulated-annealing search (not included here). For n = 5 optimality was proved by CP-SAT (`hypercube_squares/cpsat.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares/Q5.json`.

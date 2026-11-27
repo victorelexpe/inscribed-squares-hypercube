@@ -40,4 +40,4 @@ Is there a square-free Hamiltonian cycle of \(Q_n\) for every n ≥ 8?
 ## 4. Explain the threshold
 
 - [ ] A human-readable proof that \(Q_n\) has no square-free 2-factor for n ≤ 7 (the SAT solver finds this quickly, which suggests a short local argument)
-- [ ] AI-assisted search for lemmas and constructions (exploratory tools in [hypercube-inscribed-squares](https://github.com/victorelexpe/hypercube-inscribed-squares))
+- [ ] AI-assisted search for lemmas and constructions
