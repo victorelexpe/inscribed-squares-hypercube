@@ -59,6 +59,8 @@ A **2-factor** is a set of disjoint cycles covering all vertices (every vertex h
 | 2 | The only 2-factor of \(Q_2\) is \(Q_2\) itself, which is a 2-face |
 | 3–7 | kissat DRAT proofs **verified by drat-trim**, with no symmetry breaking (n = 7: 95 s, 356 MB). Cross-checked with CP-SAT without symmetry breaking. Hashes and environment: [CERTIFICATES.md](CERTIFICATES.md) |
 
+For n = 7 this is the first complete proof: the argument of Sagols and Morales-Luna (Theorem 5.4) uses α₌(Q_6) = 16, but `data/equi_independent/Q6.json` gives an equi-independent set of size 20 (`verify/check_equi_independent.py`), and 7 · 20 ≥ 128, so their counting does not force a square. Their argument is valid for n ≤ 6.
+
 An independent check with Hamiltonicity encoded directly (CP-SAT `AddCircuit`, cube-and-conquer at depth 10) also gives all 3059 subproblems of \(Q_7\) INFEASIBLE: 274 s of solver time, hardest subproblem 3.3 s.
 
 ## 2-factors for n ≥ 8

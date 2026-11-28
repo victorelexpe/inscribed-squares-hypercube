@@ -8,7 +8,7 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 
 | n | Conjecture | Evidence |
 |---|---|---|
-| 2–7 | **true** | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
+| 2–7 | **true** (for n = 7 the original proof has a gap; our certificate is the first complete proof) | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
 | **≥ 8** | **false** | The lifting theorem (Theorem 2 of the note) lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf)); base pairs for n = 8, 9, 10 in [`data/base_pairs/`](data/base_pairs). **Formally verified in Lean 4 + Mathlib for every n ≥ 8** ([`lean/`](lean)) |
 
 Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles**.
@@ -27,6 +27,7 @@ python verify/check_cycle.py data/two_factors/*.json            # square-free 2-
 python verify/check_lifting.py data/base_pairs/Q8.json 20       # re-implements Theorem 2 from the note and lifts up to Q_20
 python verify/check_formula.py 7 results/certificates/cnf_Q7_nosym.cnf   # the certified formula is exactly F_7
 python verify/check_path_formula.py 7 results/paths_Q7.cnf          # every square-free Hamiltonian path satisfies the path formula
+python verify/check_equi_independent.py data/equi_independent/Q6.json   # alpha_=(Q_6) >= 20: the gap in the original proof for n = 7
 python verify/check_minsq_formula.py results/minsq_Q5_le15.cnf results/minsq_Q5_le15_cuts.json   # formula for 'at most 15 squares'
 cd lean && lake exe cache get && lake build                       # Lean proof of the case n >= 8 (lifting theorem + base pairs)
 ```
@@ -63,6 +64,7 @@ data/
   decompositions/    Q_8 split into 4 square-free Hamiltonian cycles
   two_factors/       square-free 2-factors of Q_8, Q_9, Q_10
   symmetric/         half-turn symmetric square-free cycles
+  equi_independent/  an equi-independent set of Q_6 of size 20 (gap in the original proof for n = 7)
   min_squares/       a Hamiltonian cycle of Q_5 with the minimum number (16) of squares
 lean/                Lean 4 + Mathlib proof that Q_n has a square-free Hamiltonian cycle for every n >= 8
 paper/               the note (LaTeX + PDF)

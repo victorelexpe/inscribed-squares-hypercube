@@ -47,3 +47,19 @@ def test_checker_rejects_mutations(tmp_path):
     for clauses, cuts in mutations:
         r = _write(tmp_path, F, clauses, cuts)
         assert r.returncode == 1 and r.stdout.startswith("FAIL"), r.stdout
+
+
+def test_equi_independent_checker():
+    import json, subprocess, sys, tempfile
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    script = root / "verify/check_equi_independent.py"
+    ok = subprocess.run([sys.executable, str(script), str(root / "data/equi_independent/Q6.json")],
+                        capture_output=True, text=True)
+    assert ok.returncode == 0 and "alpha_=(Q_6) >= 20" in ok.stdout
+    S = json.loads((root / "data/equi_independent/Q6.json").read_text())["set"]
+    for bad in ([1] + S[1:], S[:-1]):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"n": 6, "set": bad}, f)
+        r = subprocess.run([sys.executable, str(script), f.name], capture_output=True, text=True)
+        assert r.returncode == 1
