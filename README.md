@@ -73,3 +73,7 @@ tests/               pytest suite
 ```
 
 Documentation: [Results](docs/RESULTS.md) · [Reviewer's guide](docs/REVIEW.md) · [Certificates](docs/CERTIFICATES.md) · [Construction](docs/CONSTRUCTION.md) · [Methods](docs/METHODS.md) · [Literature](docs/LITERATURE.md) · [Roadmap](docs/ROADMAP.md)
+
+## License
+
+Code (`hypercube_squares/`, `verify/`, `tests/`, `lean/`): [MIT](LICENSE). The note (`paper/`) and the data (`data/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
