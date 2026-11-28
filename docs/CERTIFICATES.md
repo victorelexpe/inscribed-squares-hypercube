@@ -71,6 +71,22 @@ cake_lpr results/paths_Q7.cnf paths_Q7.lrat --CML_HEAP_SIZE=24000 --CML_STACK_SI
 
 drat-trim: 21 554 537 of 47 329 037 lemmas and 10 174 of 10 301 clauses in the core. Six seeds (1–6) were run in parallel; seed 4 finished first and the others were stopped. With one end fixed at vertex 0 (valid by vertex-transitivity, `--fix-start`) seed 5 of eight finished in 1103 s, but the certificate above does not use it. The proofs are not attached to a release yet (4.1 GB). kissat is deterministic for a fixed version, seed and options, so the command above is expected to give the same proof; this has not been re-run.
 
+### Minimum number of inscribed squares, n = 5
+
+No Hamiltonian cycle (not even a 2-factor) of Q_5 has at most 15 inscribed squares. Formula G_{5,15} of `hypercube_squares/minsquares.py` (no symmetry breaking, no connectivity cuts needed), checked by `python verify/check_minsq_formula.py results/minsq_Q5_le15.cnf results/minsq_Q5_le15_cuts.json`.
+
+```bash
+python -m hypercube_squares.minsquares --n 5 --certify 15   # kissat UNSAT 178 s, drat-trim s VERIFIED
+```
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `minsq_Q5_le15.cnf` (5584 clauses) | 80 603 bytes | `fd3002989e78e6ca5134ffde63a9748220526e41b5e2601626c50dfaa0d8ac85` |
+| `minsq_Q5_le15_cuts.json` (no cuts) | 33 bytes | `56d84b6e6565084cc7c57257e57e2679c40e34e10de650b74da9f5788f4e8fe3` |
+| DRAT proof (text) | 471 762 249 bytes | `b2d083cb7dce6679749b07db125987582a3da2cab578f7ea82e2c458ded66831` |
+
+drat-trim (230 s, 3797 of 5584 clauses in core) and cake_lpr on the LRAT (835 MB, 38 s, ARM64 macOS): `s VERIFIED UNSAT`. The proof is not attached to a release yet.
+
 Counterexamples:
 - `data/counterexamples/Q8.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`
 - `data/counterexamples/Q9.json`: `dbf024b5c1d2267e7f3a2d64c407c03c4ef2eab865e6af1d8523961c54ea514e`

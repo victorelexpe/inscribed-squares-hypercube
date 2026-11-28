@@ -145,7 +145,7 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 
 \begin{enumerate}
 \item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? For Hamiltonian cycles, \cite{SML} combine a parity theorem with a computed equi-independence number. For $2$-factors the SAT solver needs no connectivity argument, but the proof for $n = 7$ is large ($356$\,MB), and the unsatisfiable core reported by \texttt{drat-trim} contains $6660$ of the $6720$ clauses, so the solver's argument is far from local.
-\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ we found a Hamiltonian cycle with $18$ inscribed squares (\path{data/min_squares/Q6.json}).
+\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n = 6, 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$. For $n = 5$ the lower bound is certified like Table~\ref{tab:cert}: the formula $F_5$ plus ``at most $15$ opposite pairs with both edges chosen'' (a sequential counter, \path{hypercube_squares/minsquares.py}, checked by \path{verify/check_minsq_formula.py}) is unsatisfiable, so even $2$-factors of $Q_5$ have at least $16$ inscribed squares (kissat $178$\,s, DRAT proof $472$\,MB, verified by \texttt{drat-trim} and \texttt{cake\_lpr}). For $n = 6$ we found a Hamiltonian cycle with $18$ inscribed squares (\path{data/min_squares/Q6.json}).
 \item Does $Q_n$ have a decomposition into $n/2$ square-free Hamiltonian cycles for every even $n \ge 8$? It does for $n = 8$.
 \end{enumerate}
 

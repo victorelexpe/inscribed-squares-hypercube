@@ -27,6 +27,7 @@ python verify/check_cycle.py data/two_factors/*.json            # square-free 2-
 python verify/check_lifting.py data/base_pairs/Q8.json 20       # re-implements Theorem 2 from the note and lifts up to Q_20
 python verify/check_formula.py 7 results/certificates/cnf_Q7_nosym.cnf   # the certified formula is exactly F_7
 python verify/check_path_formula.py 7 results/paths_Q7.cnf          # every square-free Hamiltonian path satisfies the path formula
+python verify/check_minsq_formula.py results/minsq_Q5_le15.cnf results/minsq_Q5_le15_cuts.json   # formula for 'at most 15 squares'
 ```
 
 ## Reproduce
@@ -52,6 +53,7 @@ hypercube_squares/   search, construction and checking code (python -m hypercube
   construction.py    Lifting theorem: from Q_n to Q_(n+3)
   decompose.py       square-free Hamiltonian decompositions
   hampaths.py        square-free Hamiltonian paths (SAT; DRAT certificates)
+  minsquares.py      minimum number of inscribed squares (SAT with lazy cuts; DRAT certificates)
   symmetric.py       square-free cycles with a prescribed symmetry
 verify/              standalone checkers (standard library only)
 data/

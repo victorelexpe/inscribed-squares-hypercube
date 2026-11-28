@@ -88,11 +88,11 @@ Over all Hamiltonian cycles of \(Q_n\):
 |---|---|---|---|
 | 3 | 6 | 6 | 6 |
 | 4 | 18 | 12 | 12 |
-| 5 | 50 | 16 | **16** (CP-SAT, 288 s; not certified) |
+| 5 | 50 | 16 | **16** (certified: DRAT, drat-trim and cake_lpr) |
 | 6 | 130 | 18 | ≥ 2 |
 | 7 | 322 | 35 | ≥ 1 |
 | 8 | — | 0 | 0 |
 | 9 | — | 0 | 0 |
 | 10 | — | 0 | 0 |
 
-Exact values come from `hypercube_squares/cpsat.py --minimize`. For n = 6 the best cycle found (18 squares, CP-SAT `--minimize`, 540 s) is in `data/min_squares/Q6.json`; the lower bound 2 is CP-SAT's bound at timeout. The value 35 for n = 7 comes from a simulated-annealing search and is not archived here. For n = 5 optimality was proved by CP-SAT (`hypercube_squares/cpsat.py --n 5 --minimize`), without a checkable certificate; the optimal cycle is in `data/min_squares/Q5.json`.
+Values for n = 3, 4 are also checked by brute force. For n = 5 the lower bound is certified: `hypercube_squares/minsquares.py --n 5 --certify 15` shows that the formula G_{5,15} ("a 2-factor with at most 15 inscribed squares", no symmetry breaking) is unsatisfiable, without any connectivity cut, so even 2-factors of Q_5 have at least 16 squares. kissat: 178 s, DRAT proof 472 MB, verified by drat-trim and, as LRAT, by cake_lpr; the formula is checked by `verify/check_minsq_formula.py`. The optimal cycle is in `data/min_squares/Q5.json` (16 squares, `verify/check_cycle.py`). For n = 6 the best cycle found (18 squares, CP-SAT `--minimize`, 540 s) is in `data/min_squares/Q6.json`; the lower bound 2 is CP-SAT's bound at timeout. The value 35 for n = 7 comes from a simulated-annealing search and is not archived here.
