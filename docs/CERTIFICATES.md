@@ -13,6 +13,24 @@ The formula is deterministic: anyone regenerating it must get the same SHA-256.
 
 ## Download the proofs
 
+All certificates are attached to release [v2.0](https://github.com/victorelexpe/inscribed-squares-hypercube/releases/tag/v2.0):
+
+| Asset | Content | SHA-256 |
+|---|---|---|
+| `certificates.tar.xz` (85 MB) | 2-factors, n = 3..7 (same file as v1.0) | `e0e28afd15ca59825559ef84bded4fa2f628156ec343705f9031b136dccfc5f4` |
+| `path_certificates.tar.xz` (0.5 MB) | path formulas n = 3..7, DRAT proofs n = 3..6 | `157edfc2b1f696a7f823eb1ea4131b6c44c4410bb0bb36f579931560964596d6` |
+| `paths_Q7.drat.xz` (1.9 GB) | binary DRAT proof, paths in Q_7 (`xz -d` gives the 4.06 GB file below) | `5b999d5a1490a1273a828d584e08803146fc4dbe6218a616c0648ec57aec8dfe` |
+| `minsq_certificates.tar.xz` (102 MB) | G_{5,15}, cuts, DRAT proof (minimum 16 for Q_5) | `5cfb09c3fb3a6d220b6bbac2f6886a241183bd2d63fefde55fb3df523d3697b9` |
+| `note.pdf` | the note, v2 (Zenodo 10.5281/zenodo.24638273) | `fd3d55e3d4420eb5d2b26d9df2d972dd0c55e718099cbdfb2159e6a461a8f253` |
+
+```bash
+curl -LO https://github.com/victorelexpe/inscribed-squares-hypercube/releases/download/v2.0/paths_Q7.drat.xz
+xz -d paths_Q7.drat.xz
+python -m hypercube_squares.hampaths --n 7 --cnf > paths_Q7.cnf   # or take it from path_certificates.tar.xz
+shasum -a 256 paths_Q7.cnf                                     # 956516ee...b1cc
+drat-trim paths_Q7.cnf paths_Q7.drat -i -t 400000              # s VERIFIED, ~1 h
+```
+
 The formulas, cuts and DRAT proofs are attached to release [v1.0](https://github.com/victorelexpe/inscribed-squares-hypercube/releases/tag/v1.0) as `certificates.tar.xz` (85 MB, 370 MB unpacked; SHA-256 `e0e28afd15ca59825559ef84bded4fa2f628156ec343705f9031b136dccfc5f4`):
 
 ```bash
@@ -69,7 +87,7 @@ cake_lpr results/paths_Q7.cnf paths_Q7.lrat --CML_HEAP_SIZE=24000 --CML_STACK_SI
 | binary DRAT proof (kissat, seed 4) | 4 064 128 739 bytes | `1e0045ae5679fcda011ae4b3eb2c04efe9faed7bf62ce5b54bd026f85821abb6` |
 | LRAT proof (drat-trim) | 11 461 686 811 bytes | `27c9c66308635a25dad11113e934fa8e5adedeeae4d7e06eeffe753ae2973924` |
 
-drat-trim: 21 554 537 of 47 329 037 lemmas and 10 174 of 10 301 clauses in the core. Six seeds (1–6) were run in parallel; seed 4 finished first and the others were stopped. With one end fixed at vertex 0 (valid by vertex-transitivity, `--fix-start`) seed 5 of eight finished in 1103 s, but the certificate above does not use it. The proofs are not attached to a release yet (4.1 GB). kissat is deterministic for a fixed version, seed and options, so the command above is expected to give the same proof; this has not been re-run.
+drat-trim: 21 554 537 of 47 329 037 lemmas and 10 174 of 10 301 clauses in the core. Six seeds (1–6) were run in parallel; seed 4 finished first and the others were stopped. With one end fixed at vertex 0 (valid by vertex-transitivity, `--fix-start`) seed 5 of eight finished in 1103 s, but the certificate above does not use it. The proof is attached to release v2.0 (`paths_Q7.drat.xz`). kissat is deterministic for a fixed version, seed and options, so the command above is expected to give the same proof; this has not been re-run.
 
 ### Minimum number of inscribed squares, n = 5
 
@@ -85,7 +103,7 @@ python -m hypercube_squares.minsquares --n 5 --certify 15   # kissat UNSAT 178 s
 | `minsq_Q5_le15_cuts.json` (no cuts) | 33 bytes | `56d84b6e6565084cc7c57257e57e2679c40e34e10de650b74da9f5788f4e8fe3` |
 | DRAT proof (text) | 471 762 249 bytes | `b2d083cb7dce6679749b07db125987582a3da2cab578f7ea82e2c458ded66831` |
 
-drat-trim (230 s, 3797 of 5584 clauses in core) and cake_lpr on the LRAT (835 MB, 38 s, ARM64 macOS): `s VERIFIED UNSAT`. The proof is not attached to a release yet.
+drat-trim (230 s, 3797 of 5584 clauses in core) and cake_lpr on the LRAT (835 MB, 38 s, ARM64 macOS): `s VERIFIED UNSAT`. The proof is attached to release v2.0 (`minsq_certificates.tar.xz`).
 
 Counterexamples:
 - `data/counterexamples/Q8.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`
