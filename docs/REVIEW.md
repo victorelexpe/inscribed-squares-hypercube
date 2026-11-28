@@ -17,7 +17,7 @@ B and C together give every \(n \ge 8\), since every \(n \ge 8\) is 8, 9 or 10 p
 ## 0. Definitions
 
 - [ ] An *inscribed square* is a 2-face of \(Q_n\) whose two edges of **one** opposite pair both belong to the cycle. This matches Sagols and Morales-Luna's "straight or twisted square": both count, whatever the direction of traversal.
-- [ ] A *base pair* (Definition 2 of the note) is: two **edge-disjoint** square-free Hamiltonian cycles \(C, D\), plus three **pairwise vertex-disjoint** 8-cycles whose edges alternate C, D, C, D, …
+- [ ] A *base pair* (Definition 2 of the note) is: two **edge-disjoint** square-free Hamiltonian cycles \(C, D\), plus two **vertex-disjoint** 8-cycles \(W_1, W_2\) whose edges alternate C, D, C, D, …
 
 ## A. Dimensions n ≤ 7 (certificates)
 
@@ -45,12 +45,12 @@ The full proof is in the note. These are the steps where an error would most lik
 6. [ ] **QnQ3 faces, first pair:** the same \(Q_n\)-edge in copies \(g\) and \(g \oplus e_i\). These copies have opposite parity, so one uses C and the other D, and \(C \cap D = \emptyset\).
 7. [ ] **QnQ3 faces, second pair:** two crossing edges between the same two copies. C′ has exactly one crossing edge per consecutive pair of the Gray cycle, and the 8 pairs are distinct edges of \(Q_3\).
 8. [ ] **Q3Q3 faces:** both opposite pairs are crossing edges at one vertex \(u\). Crossings of C′ are only at \(y_0..y_7\), which are distinct because \(W_1\) is a cycle.
-9. [ ] **D′:** roles of C and D swapped, using \(W_2\) and \(z_k = w'_k\). Check that \(z_{k-1}z_k\) lies in D for even k and in C for odd k.
-10. [ ] **C′ ∩ D′ = ∅:** inside a copy, one is in C and the other in D. Crossings are at vertices of \(W_1\) and \(W_2\), which are disjoint. Could a crossing edge of C′ coincide with one of D′? Only at a common vertex, which would contradict \(W_1 \cap W_2 = \emptyset\).
-11. [ ] **New 8-cycles:** copies of \(W_3\) in \(g_0, g_1, g_2\).
-    - Check the alternation: in odd copies, start the labelling one step later.
-    - Check that none of their edges was removed: \(W_3\) is disjoint from \(W_1, W_2\), and only edges of \(W_1, W_2\) are removed.
-    - Check that the three copies are vertex-disjoint (they lie in different copies).
+9. [ ] **D′:** roles of C and D swapped, using the same \(W_1\) with \(z_k = w_k\). Check that \(z_{k-1}z_k = w_{k-1}w_k\) lies in D for even k and in C for odd k.
+10. [ ] **C′ ∩ D′ = ∅:** inside a copy, one is in C and the other in D. Between copies \(g_k\) and \(g_{k+1}\), C′ crosses at \(y_k = w_{k+1}\) and D′ at \(z_k = w_k\); these differ, and there are no crossings between other pairs of copies.
+11. [ ] **New 8-cycles:** copies of \(W_2\) in \(g_0\) and \(g_1\).
+    - Check the alternation: in \(g_1\), start the labelling one step later.
+    - Check that none of their edges was removed: only edges of \(W_1\) are removed (\(y_{k-1}y_k\) and \(z_{k-1}z_k\)), and \(W_2\) is disjoint from \(W_1\).
+    - Check that the two copies are vertex-disjoint (they lie in different copies).
 
 **Empirical support** (not a substitute for checking the proof):
 
@@ -67,7 +67,7 @@ The script uses only the Python standard library. It checks:
 - both cycles are Hamiltonian;
 - every 2-face, for square-freeness;
 - edge-disjointness of C and D;
-- alternation and disjointness of the three 8-cycles.
+- alternation and disjointness of the two 8-cycles.
 
 Hashes are in [CERTIFICATES.md](CERTIFICATES.md).
 

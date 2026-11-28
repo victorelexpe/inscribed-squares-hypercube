@@ -49,7 +49,7 @@ The ``only if'' part and its strengthening to $2$-factors are computational (Sec
 \section{From $n$ to $n+3$}
 
 \begin{definition}\label{def:base}
-A \emph{base pair} in $Q_n$ is a tuple $(C, D, W_1, W_2, W_3)$ where $C$ and $D$ are edge-disjoint square-free Hamiltonian cycles of $Q_n$, and $W_1, W_2, W_3$ are pairwise vertex-disjoint $8$-cycles of $Q_n$, written $w_0 w_1 \cdots w_7$, whose edges alternate between $C$ and $D$. That is,
+A \emph{base pair} in $Q_n$ is a tuple $(C, D, W_1, W_2)$ where $C$ and $D$ are edge-disjoint square-free Hamiltonian cycles of $Q_n$, and $W_1, W_2$ are vertex-disjoint $8$-cycles of $Q_n$, written $w_0 w_1 \cdots w_7$, whose edges alternate between $C$ and $D$. That is,
 \[ w_0w_1,\ w_2w_3,\ w_4w_5,\ w_6w_7 \in C \quad\text{and}\quad w_1w_2,\ w_3w_4,\ w_5w_6,\ w_7w_0 \in D. \]
 \end{definition}
 
@@ -69,15 +69,15 @@ Write $Q_{n+3} = Q_n \times Q_3$ and call $Q_n \times \{g\}$ the \emph{copy} $g$
 \item Both directions belong to $Q_3$. Both opposite pairs consist of two crossing edges at the same vertex $u$ of $Q_n$. The crossing edges of $C'$ are at $y_0, \dots, y_7$, which are distinct, so $C'$ has at most one crossing edge at each $u$.
 \end{enumerate}
 
-\emph{The cycle $D'$.} Swap the roles of $C$ and $D$: let $D_k = D$ for even $k$ and $D_k = C$ for odd $k$, and use $W_2 = w'_0 \cdots w'_7$ with $z_k = w'_k$. Then $z_{k-1}z_k = w'_{k-1}w'_k$ lies in $D$ for even $k$ and in $C$ for odd $k$, i.e.\ in $D_k$. The same construction gives a Hamiltonian cycle $D'$, square-free by the same argument.
+\emph{The cycle $D'$.} Swap the roles of $C$ and $D$: let $D_k = D$ for even $k$ and $D_k = C$ for odd $k$, and put $z_k = w_k$, with the same $8$-cycle $W_1$. Then $z_{k-1}z_k = w_{k-1}w_k$ lies in $D$ for even $k$ and in $C$ for odd $k$, i.e.\ in $D_k$. The same construction, with crossing edges $(z_k, g_k)(z_k, g_{k+1})$, gives a Hamiltonian cycle $D'$, square-free by the same argument.
 
-\emph{Edge-disjointness.} In each copy, one of $C'$, $D'$ is contained in $C$ and the other in $D$. The crossing edges of $C'$ are at the vertices of $W_1$, those of $D'$ at the vertices of $W_2$, and $W_1 \cap W_2 = \emptyset$.
+\emph{Edge-disjointness.} In each copy, one of $C'$, $D'$ is contained in $C$ and the other in $D$. Between the copies $g_k$ and $g_{k+1}$, the only crossing edge of $C'$ is at $y_k = w_{k+1}$ and the only one of $D'$ is at $z_k = w_k \ne w_{k+1}$; there are no crossing edges between other pairs of copies.
 
-\emph{Alternating $8$-cycles.} Take the copies of $W_3$ in $g_0, g_1, g_2$. In each copy $g_k$, the edges of $C$ belong to $C'$ and those of $D$ to $D'$ when $k$ is even, and the other way round when $k$ is odd. So each copy of $W_3$ alternates between $C'$ and $D'$; in odd copies, start the labelling at $w_1$. No edge of $W_3$ was removed, because $W_3$ is vertex-disjoint from $W_1$ and $W_2$. The three copies are vertex-disjoint.
+\emph{Alternating $8$-cycles.} Take the copies of $W_2$ in $g_0$ and $g_1$. In each copy $g_k$, the edges of $C$ belong to $C'$ and those of $D$ to $D'$ when $k$ is even, and the other way round when $k$ is odd, except for the removed edges $y_{k-1}y_k$ and $z_{k-1}z_k$. These are edges of $W_1$, which is vertex-disjoint from $W_2$, so no edge of $W_2$ was removed. Hence both copies of $W_2$ alternate between $C'$ and $D'$; in $g_1$, start the labelling at the second vertex of $W_2$. The two copies are vertex-disjoint.
 \end{proof}
 
 \begin{remark}
-Joining copies of edge-disjoint Hamiltonian cycles along a cycle of a product is a standard tool; Aubert and Schneider used it to decompose $Q_n$, for even $n$, into Hamiltonian cycles~\cite{AS}. What the proof adds is the square-freeness bookkeeping. One cannot use two copies only ($Q_{n+1} = Q_n \times Q_1$): the two crossing edges would then be at the ends of a removed edge, hence adjacent, and would form an inscribed square.
+Joining copies of edge-disjoint Hamiltonian cycles along a cycle of a product is a standard tool; Aubert and Schneider used it to decompose $Q_n$, for even $n$, into Hamiltonian cycles~\cite{AS}. What the proof adds is the square-freeness bookkeeping, and it explains why three new dimensions are needed. With $Q_{n+1} = Q_n \times Q_1$, the two crossing edges would be at the ends of a removed edge, hence opposite edges of a $2$-face. With $Q_{n+2} = Q_n \times Q_2$ and four copies alternating between $C$ and $D$, the vertices $y_0, \dots, y_3$ would form a closed walk whose edges lie alternately in $C$ and $D$; since $C \cap D = \emptyset$ it is a $4$-cycle, hence a $2$-face, and its two edges in $C$ would be an inscribed square of $C$. So $Q_3$ is the smallest factor for which this scheme can work.
 \end{remark}
 
 \section{Base pairs for $n = 8, 9, 10$}\label{sec:base}
@@ -87,12 +87,12 @@ $Q_8$, $Q_9$ and $Q_{10}$ have base pairs.
 \end{lemma}
 
 \begin{proof}
-Explicit base pairs are given in the repository, in \path{data/base_pairs/Q8.json}, \path{data/base_pairs/Q9.json} and \path{data/base_pairs/Q10.json}. Each file lists the two cycles and the three $8$-cycles; checking Definition~\ref{def:base} is a finite verification, done by the standalone script \path{verify/check_base_pair.py}, which uses only the Python standard library. It checks every $2$-face for each cycle ($1792$, $4608$ and $11\,520$ faces). The SHA-256 hashes of the files are listed in the repository.
+Explicit base pairs are given in the repository, in \path{data/base_pairs/Q8.json}, \path{data/base_pairs/Q9.json} and \path{data/base_pairs/Q10.json}. Each file lists the two cycles and the two $8$-cycles; checking Definition~\ref{def:base} is a finite verification, done by the standalone script \path{verify/check_base_pair.py}, which uses only the Python standard library. It checks every $2$-face for each cycle ($1792$, $4608$ and $11\,520$ faces). The SHA-256 hashes of the files are listed in the repository.
 \end{proof}
 
 Together, Theorem~\ref{thm:lift} and Lemma~\ref{lem:base} give a square-free Hamiltonian cycle of $Q_n$ for every $n \ge 8$, since every such $n$ is $8$, $9$ or $10$ plus a multiple of $3$. As a sanity check, the construction was also carried out by computer for every $n \le 20$ (up to $2^{20}$ vertices), and the resulting cycles were verified directly.
 
-\paragraph{How the base pairs were found.} Starting from a square-free Hamiltonian cycle $C$ of $Q_n$, a SAT solver searched for a square-free Hamiltonian cycle $D$ avoiding the edges of $C$ (details in Section~\ref{sec:method}). In all three cases the first $D$ found already admitted three vertex-disjoint alternating $8$-cycles, which were then found by direct enumeration. The searches took $114$\,s, $59$\,s and $8$\,s for $n = 8, 9, 10$ on a laptop.
+\paragraph{How the base pairs were found.} Starting from a square-free Hamiltonian cycle $C$ of $Q_n$, a SAT solver searched for a square-free Hamiltonian cycle $D$ avoiding the edges of $C$ (details in Section~\ref{sec:method}). In all three cases the first $D$ found already admitted two vertex-disjoint alternating $8$-cycles, which were then found by direct enumeration. The searches took $114$\,s, $59$\,s and $8$\,s for $n = 8, 9, 10$ on a laptop.
 
 \paragraph{An explicit square-free Hamiltonian cycle of $Q_8$.} Starting at vertex $0$, the $k$-th step flips bit $t_k$, where $t_1 t_2 \dots t_{256}$ is:
 \begin{center}
@@ -134,7 +134,7 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 \section{Open questions}
 
 \begin{enumerate}
-\item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? The SAT solver needs no connectivity argument and finds the contradiction quickly, which suggests a short local argument.
+\item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? For Hamiltonian cycles, \cite{SML} combine a parity theorem with a computed equi-independence number. For $2$-factors the SAT solver needs no connectivity argument, but the proof for $n = 7$ is large ($356$\,MB), and the unsatisfiable core reported by \texttt{drat-trim} contains $6660$ of the $6720$ clauses, so the solver's argument is far from local.
 \item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ we found a Hamiltonian cycle with $18$ inscribed squares (\path{data/min_squares/Q6.json}).
 \item Does $Q_n$ have a decomposition into $n/2$ square-free Hamiltonian cycles for every even $n \ge 8$? It does for $n = 8$.
 \end{enumerate}

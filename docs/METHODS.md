@@ -31,7 +31,7 @@ An INFEASIBLE from CP-SAT is a solver result, not a certificate. Use `hypercube_
 
 | Module | Purpose |
 |---|---|
-| `hypercube_squares/pairs.py` | Base pairs for the lifting theorem: given C, find D edge-disjoint from C plus three disjoint alternating 8-cycles |
+| `hypercube_squares/pairs.py` | Base pairs for the lifting theorem: given C, find D edge-disjoint from C plus two disjoint alternating 8-cycles |
 | `hypercube_squares/construction.py` | Lifting theorem: lift a base pair from Q_n to Q_(n+3) and re-verify |
 | `hypercube_squares/decompose.py` | Decompositions of Q_n (n even) into n/2 square-free Hamiltonian cycles |
 | `hypercube_squares/symmetric.py` | Square-free cycles invariant under a chosen automorphism |

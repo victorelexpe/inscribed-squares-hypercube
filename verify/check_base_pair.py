@@ -5,7 +5,7 @@ Usage: python verify/check_base_pair.py FILE.json
 A base pair {"n", "C", "D", "walks"} must satisfy:
   - C and D are Hamiltonian cycles of Q_n with no inscribed square;
   - C and D have no edge in common;
-  - "walks" holds three pairwise vertex-disjoint 8-cycles w0..w7 whose edges
+  - "walks" holds two vertex-disjoint 8-cycles w0..w7 whose edges
     alternate: w0w1, w2w3, w4w5, w6w7 in C and the other four in D.
 """
 
@@ -51,7 +51,7 @@ def main(path):
     EC, ED = check_cycle(C, n, "C"), check_cycle(D, n, "D")
     require(not EC & ED, "C and D share an edge")
     print("  C and D are edge-disjoint")
-    require(len(walks) == 3)
+    require(len(walks) == 2, "a base pair has exactly two 8-cycles")
     for w in walks:
         require(len(w) == 8 and len(set(w)) == 8)
         for k in range(8):
@@ -60,7 +60,7 @@ def main(path):
             require(e in (EC if k % 2 == 0 else ED), "walk does not alternate C, D")
     for a, b in itertools.combinations(walks, 2):
         require(not set(a) & set(b), "walks are not vertex-disjoint")
-    print("  three vertex-disjoint alternating 8-cycles")
+    print("  two vertex-disjoint alternating 8-cycles")
     print("  VERDICT: VALID BASE PAIR")
 
 

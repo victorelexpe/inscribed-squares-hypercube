@@ -1,11 +1,11 @@
 """
 Find a BASE PAIR for the lifting construction (docs/CONSTRUCTION.md): two edge-disjoint
-square-free Hamiltonian cycles C, D of Q_n with three pairwise vertex-disjoint
+square-free Hamiltonian cycles C, D of Q_n with two vertex-disjoint
 (C,D)-alternating 8-cycles.
 
 C is given (any square-free Hamiltonian cycle). D is searched with SAT:
 square-free, degree 2, no edge of C, connectivity by lazy cuts. Alternating
-8-cycles are then enumerated from the pair; if fewer than three disjoint
+8-cycles are then enumerated from the pair; if no two disjoint
 ones exist, D is blocked and the search continues.
 
 Usage:
@@ -62,15 +62,12 @@ def alternating_8cycles(C: list[int], D: list[int], limit: int = 20000) -> list[
     return out
 
 
-def three_disjoint(walks: list[list[int]]):
+def two_disjoint(walks: list[list[int]]):
     sets = [set(w) for w in walks]
     for i in range(len(walks)):
         for j in range(i + 1, len(walks)):
-            if sets[i] & sets[j]:
-                continue
-            for k in range(j + 1, len(walks)):
-                if not (sets[k] & sets[i]) and not (sets[k] & sets[j]):
-                    return [walks[i], walks[j], walks[k]]
+            if not sets[i] & sets[j]:
+                return [walks[i], walks[j]]
     return None
 
 
@@ -92,7 +89,7 @@ def _search(C, n, q):
                     s.add_clause(D.cut_clause(S))
                 continue
             Dcyc = comps[0]
-            walks = three_disjoint(alternating_8cycles(C, Dcyc))
+            walks = two_disjoint(alternating_8cycles(C, Dcyc))
             if walks:
                 q.put({"status": "SAT", "D": Dcyc, "walks": walks, "rejected": rejected,
                        "seconds": time.time() - t})

@@ -1,8 +1,8 @@
 """
 Lifting construction: from a base pair in Q_n to a base pair in Q_(n+3).
 
-A base pair (C, D, W1, W2, W3) consists of two edge-disjoint square-free
-Hamiltonian cycles C, D of Q_n and three pairwise vertex-disjoint 8-cycles
+A base pair (C, D, W1, W2) consists of two edge-disjoint square-free
+Hamiltonian cycles C, D of Q_n and two vertex-disjoint 8-cycles
 W = w0..w7 whose edges alternate: w0w1, w2w3, w4w5, w6w7 in C and the other
 four in D. See docs/CONSTRUCTION.md (lifting theorem) for the proof.
 
@@ -11,8 +11,8 @@ the Gray cycle G = 0,1,3,2,6,7,5,4. Vertex (u, g) is the integer u | g << n.
 
 C': copy G[k] holds C (k even) or D (k odd) minus the edge y_(k-1) y_k, with
 y_k = W1[k+1]; consecutive copies are joined at y_k.
-D': the same with the roles of C and D swapped, using z_k = W2[k].
-New walks: copies of W3 in three different copies.
+D': the same with the roles of C and D swapped, using z_k = W1[k].
+New walks: copies of W2 in the copies G[0] and G[1].
 
 Usage:
     python -m hypercube_squares.construction data/base_pairs/Q8.json --up-to 17
@@ -62,15 +62,15 @@ def snake(n: int, cycles_by_parity: tuple[list[int], list[int]], ends: list[int]
 
 
 def lift(n: int, C, D, walks):
-    W1, W2, W3 = walks
+    W1, W2 = walks
     y = [W1[(k + 1) % 8] for k in range(8)]   # y_(k-1) y_k = W1[k] W1[k+1]: in C iff k even
-    z = [W2[k] for k in range(8)]              # z_(k-1) z_k = W2[k-1] W2[k]: in D iff k even
+    z = [W1[k] for k in range(8)]              # z_(k-1) z_k = W1[k-1] W1[k]: in D iff k even
     C2 = snake(n, (C, D), y)
     D2 = snake(n, (D, C), z)
     new_walks = []
-    for k in range(3):
+    for k in range(2):
         g = GRAY3[k]
-        w = W3 if k % 2 == 0 else W3[1:] + W3[:1]  # in odd copies C' uses D: shift so even steps lie in C'
+        w = W2 if k % 2 == 0 else W2[1:] + W2[:1]  # in odd copies C' uses D: shift so even steps lie in C'
         new_walks.append([u | (g << n) for u in w])
     return n + 3, C2, D2, new_walks
 
@@ -81,8 +81,8 @@ def check_base_pair(n, C, D, walks) -> None:
         assert count_inscribed_squares(cyc, n) == 0, "has an inscribed square"
     EC, ED = cycle_edges(C), cycle_edges(D)
     assert not EC & ED, "C and D share an edge"
-    assert len(walks) == 3 and all(len(w) == 8 and len(set(w)) == 8 for w in walks)
-    assert not (set(walks[0]) & set(walks[1]) or set(walks[0]) & set(walks[2]) or set(walks[1]) & set(walks[2]))
+    assert len(walks) == 2 and all(len(w) == 8 and len(set(w)) == 8 for w in walks)
+    assert not set(walks[0]) & set(walks[1]), "walks are not vertex-disjoint"
     for w in walks:
         for k in range(8):
             assert ek(w[k], w[(k + 1) % 8]) in (EC if k % 2 == 0 else ED), "walk does not alternate"
@@ -102,7 +102,7 @@ def main():
         t = time.time()
         n, C, D, walks = lift(n, C, D, walks)
         check_base_pair(n, C, D, walks)
-        print(f"Q_{n}: two edge-disjoint square-free Hamiltonian cycles + 3 alternating 8-cycles VERIFIED "
+        print(f"Q_{n}: two edge-disjoint square-free Hamiltonian cycles + 2 alternating 8-cycles VERIFIED "
               f"({len(C)} vertices, {time.time() - t:.1f}s)", flush=True)
         if a.save:
             out = Path(__file__).resolve().parent.parent / "results"

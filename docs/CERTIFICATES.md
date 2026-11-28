@@ -37,9 +37,9 @@ Counterexamples:
 - `data/counterexamples/Q10.json`: `34e095f828457f9e441cf3851e1be2fc8d82f324f6e285a356a0d615e0878aa2`
 
 Base pairs (lifting theorem), checked by `verify/check_base_pair.py`:
-- `data/base_pairs/Q8.json`: `37a1182c7760154efe93552d4ab44f9fe600e75b1663ed6c3739cedb2acaec55`
-- `data/base_pairs/Q9.json`: `0c71e607bfd3809bf8f52b949c32a4c5be002208af17abfd71216d1d9bcf75f1`
-- `data/base_pairs/Q10.json`: `766b1c35cfe568d25b92e89bc67bcb8748458fd8a68b54f715bd095452d9e4ef`
+- `data/base_pairs/Q8.json`: `82d38d939a1555846d7e604f8bdedc059d63771a63a2a0e55dda2f1cce741dd8`
+- `data/base_pairs/Q9.json`: `b366ce9cdbd08ee07a8093c2b9f2f8c710ae3c86abf644ab92f684e405ffeda9`
+- `data/base_pairs/Q10.json`: `ae314d91c3a0fd48f0621f4a4a60326cfcf3dadbb2801dc2624ea569eed44a2a`
 
 Square-free Hamiltonian decomposition, checked by `verify/check_decomposition.py`:
 - `data/decompositions/Q8.json`: `bb1556ae3ba6c46fff6f613528e67abb1c6b8c71869d82720c7d513ca127976b`

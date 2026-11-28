@@ -43,7 +43,7 @@ If a Hamiltonian cycle \(C\) of \(Q_n\), \(n \ge 2\), is invariant under the com
 
 ### Lifting theorem (from n to n + 3; Theorem 2 of the note)
 
-A **base pair** in \(Q_n\) is \((C, D, W_1, W_2, W_3)\) where \(C, D\) are edge-disjoint square-free Hamiltonian cycles of \(Q_n\) and \(W_1, W_2, W_3\) are pairwise vertex-disjoint 8-cycles \(w_0 w_1 \dots w_7\) whose edges alternate: \(w_0w_1, w_2w_3, w_4w_5, w_6w_7 \in C\) and \(w_1w_2, w_3w_4, w_5w_6, w_7w_0 \in D\).
+A **base pair** in \(Q_n\) is \((C, D, W_1, W_2)\) where \(C, D\) are edge-disjoint square-free Hamiltonian cycles of \(Q_n\) and \(W_1, W_2\) are vertex-disjoint 8-cycles \(w_0 w_1 \dots w_7\) whose edges alternate: \(w_0w_1, w_2w_3, w_4w_5, w_6w_7 \in C\) and \(w_1w_2, w_3w_4, w_5w_6, w_7w_0 \in D\).
 
 **Theorem.** If \(Q_n\) has a base pair, so does \(Q_{n+3}\). Hence, if \(Q_8\), \(Q_9\) and \(Q_{10}\) have base pairs, then \(Q_n\) has a square-free Hamiltonian cycle for **every** \(n \ge 8\).
 
@@ -57,9 +57,13 @@ Let \(C'\) be: \(P_0\) in copy \(g_0\), the edge \((y_0,g_0)(y_0,g_1)\), \(P_1\)
    - Its second pair is two crossing edges between \(g\) and \(g \oplus i\). But \(C'\) has at most one crossing edge between any two copies.
 3. **Both directions in \(Q_3\).** The opposite pairs are two crossing edges at the same vertex \(u\) of \(Q_n\). The crossings of \(C'\) are at \(y_0, \dots, y_7\), which are distinct, so there is at most one per vertex.
 
-So \(C'\) is square-free. \(D'\) is built in the same way with the roles of \(C\) and \(D\) swapped, using \(W_2\) and \(z_k = W_2[k]\) (then \(z_{k-1}z_k \in D\) for even k). It is square-free by the same argument. \(C'\) and \(D'\) are edge-disjoint: inside each copy one is contained in \(C\) and the other in \(D\), and their crossings are at the vertices of \(W_1\) and \(W_2\), which are disjoint.
+So \(C'\) is square-free. \(D'\) is built in the same way with the roles of \(C\) and \(D\) swapped, using the same \(W_1\) with \(z_k = w_k\) (then \(z_{k-1}z_k = w_{k-1}w_k \in D\) for even k). It is square-free by the same argument. \(C'\) and \(D'\) are edge-disjoint: inside each copy one is contained in \(C\) and the other in \(D\), and between copies \(g_k\) and \(g_{k+1}\) the crossing of \(C'\) is at \(w_{k+1}\) while that of \(D'\) is at \(w_k \ne w_{k+1}\).
 
-Finally, the copies of \(W_3\) in \(g_0, g_1, g_2\) are three vertex-disjoint 8-cycles alternating between \(C'\) and \(D'\); in odd copies, start the labelling one step later. None of their edges was removed, because \(W_3\) is disjoint from \(W_1\) and \(W_2\). ∎
+Finally, the copies of \(W_2\) in \(g_0\) and \(g_1\) are two vertex-disjoint 8-cycles alternating between \(C'\) and \(D'\); in \(g_1\), start the labelling one step later. None of their edges was removed, because only edges of \(W_1\) are removed and \(W_2\) is disjoint from \(W_1\). ∎
+
+**Why three new dimensions.** With \(Q_n \times Q_1\), the two crossing edges sit at the ends of a removed edge, so they are opposite edges of a 2-face. With \(Q_n \times Q_2\) and copies alternating between C and D, \(y_0 \dots y_3\) would be a 4-cycle of \(Q_n\) with edges alternately in C and D, i.e. a 2-face whose two C-edges are an inscribed square of C. So \(Q_3\) is the smallest factor for which the scheme can work.
+
+*History:* an earlier version required three 8-cycles, the second one being used for \(D'\). Using \(W_1\) for both cycles works because their crossings between the same two copies are at different vertices.
 
 **Implementation and test.** `hypercube_squares/construction.py` builds the new base pair and re-verifies everything. `tests/test_construction.py` takes a base pair of \(Q_6\) whose cycles do have squares (no other kind exists in \(Q_6\)), lifts it to \(Q_9\), and checks that every inscribed square of \(C'\) and \(D'\) lies inside a single copy. Cases 2 and 3 of the proof say exactly this.
 

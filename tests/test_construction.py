@@ -10,12 +10,12 @@ from pysat.solvers import Solver  # noqa: E402
 
 from hypercube_squares import construction as construct  # noqa: E402
 from hypercube_squares.cnf import HypercubeCNF  # noqa: E402
-from hypercube_squares.pairs import alternating_8cycles, cycle_edges, three_disjoint  # noqa: E402
+from hypercube_squares.pairs import alternating_8cycles, cycle_edges, two_disjoint  # noqa: E402
 from hypercube_squares.verifier import is_hamiltonian_cycle, iter_inscribed_squares  # noqa: E402
 
 
 def toy_base_pair(n=6):
-    """Two edge-disjoint Hamiltonian cycles of Q_n (squares allowed) with 3 disjoint alternating 8-cycles."""
+    """Two edge-disjoint Hamiltonian cycles of Q_n (squares allowed) with 2 disjoint alternating 8-cycles."""
     import random
 
     from hypercube_squares import cpsat as sat_search
@@ -37,7 +37,7 @@ def toy_base_pair(n=6):
                 for S in comps:
                     s.add_clause(D.cut_clause(S))
                 continue
-            walks = three_disjoint(alternating_8cycles(C, comps[0]))
+            walks = two_disjoint(alternating_8cycles(C, comps[0]))
             if walks:
                 return C, comps[0], walks
             s.add_clause([-D.edge(u, v) for u, v in cycle_edges(comps[0])])
