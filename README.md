@@ -1,4 +1,4 @@
-# Inscribed squares in Hamiltonian cycles of the hypercube
+# Square-free Hamiltonian cycles of the hypercube exist if and only if n ≥ 8
 
 Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) conjectured that *every Hamiltonian cycle of the hypercube \(Q_n\) contains the two opposite edges of some 4-cycle* (an **inscribed square**). This repository settles the conjecture.
 
