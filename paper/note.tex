@@ -135,7 +135,7 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 
 \begin{enumerate}
 \item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? The SAT solver needs no connectivity argument and finds the contradiction quickly, which suggests a short local argument.
-\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ heuristic search gives the upper bound $19$.
+\item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ we found a Hamiltonian cycle with $18$ inscribed squares (\path{data/min_squares/Q6.json}).
 \item Does $Q_n$ have a decomposition into $n/2$ square-free Hamiltonian cycles for every even $n \ge 8$? It does for $n = 8$.
 \end{enumerate}
 
