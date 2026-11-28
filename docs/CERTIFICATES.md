@@ -21,6 +21,17 @@ tar -xJf certificates.tar.xz -C results/          # creates results/certificates
 drat-trim results/certificates/cnf_Q7_nosym.cnf results/certificates/cnf_Q7_nosym.drat
 ```
 
+## Check with a formally verified checker
+
+The same proofs, converted to LRAT, pass [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) (Tan, Heule, Myreen, TACAS 2021), whose machine code is formally verified. Checked on x86-64 Linux, `cake_lpr` commit `033aad5`, `drat-trim` commit `2e3b2dc`:
+
+```bash
+drat-trim results/certificates/cnf_Q7_nosym.cnf results/certificates/cnf_Q7_nosym.drat -L Q7.lrat   # 457 MB LRAT, ~200 s
+cake_lpr --CML_HEAP_SIZE=5000 --CML_STACK_SIZE=1500 results/certificates/cnf_Q7_nosym.cnf Q7.lrat  # s VERIFIED UNSAT, ~30 s
+```
+
+All five (n = 3..7) give `s VERIFIED UNSAT`.
+
 ## Files (SHA-256)
 
 | n | Clauses | kissat | Formula `cnf_Qn_nosym.cnf` | Proof `cnf_Qn_nosym.drat` |
@@ -30,6 +41,12 @@ drat-trim results/certificates/cnf_Q7_nosym.cnf results/certificates/cnf_Q7_nosy
 | 5 | 640 | < 0.1 s | `951295250da29de93a0cccf7204a278623c68eb4465ebc44f546097910775972` | `7786915020156a5cc7e96c66ed88efff6146fbd288f5cd4946b154c9d542be0e` |
 | 6 | 2144 | < 0.1 s | `3a925b499d1b599dbf39dd5d040e22f1bcda9f8ad7e6b6d38f3e3ba1311a2e3d` | `9b4f719f2c84fc0cd3f7a407e05217f35ebc16781367bf8401fec48faaa88993` |
 | 7 | 6720 | 95 s | `51e57e09fc29bb7f193f14470796c6f28823d88ea9b3a304894aaa5c38e681cd` | `99fb598ad1f4604566aa3b43eeddcafd3c780a6773fc954e03760c24a291325a` |
+
+Square-free Hamiltonian paths, n = 3..6 (`python -m hypercube_squares.hampaths --n N --certify`, no symmetry breaking; kissat UNSAT in < 1 s, DRAT verified by drat-trim and cake_lpr). Formula `results/paths_QN.cnf`:
+- n = 3: `b803e13e5ea9a25c952c4f6f6b4c606b297cb94a886764e8e67eb917d864b5f0`
+- n = 4: `372c4e3ec21a2c59108a5def3c66435dbaf71e409b3358934d029ea6a24f2087`
+- n = 5: `531960d1dfb611fc7bf0949e7246db6a89d425624c61b927065cce76f04d7f1c`
+- n = 6: `fb4dae62deb30fc27f84687884bdd679062f5dd008b45b3811459b6ce8c70a50`
 
 Counterexamples:
 - `data/counterexamples/Q8.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`

@@ -56,6 +56,7 @@ The full proof is in the note. These are the steps where an error would most lik
 
 - `tests/test_construction.py` lifts a base pair of \(Q_6\) whose cycles do have squares, and checks that every inscribed square of the lifted cycles stays inside a single copy. Cases 6–8 above say exactly that.
 - `hypercube_squares/construction.py` applies the construction for every n ≤ 20 and re-verifies the output.
+- `verify/check_lifting.py` is a second, standalone implementation written only from the text of the note (standard library, no imports from this repo). It agrees with the first for every n ≤ 20.
 
 ## C. Base pairs for n = 8, 9, 10
 

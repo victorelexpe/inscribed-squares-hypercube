@@ -24,6 +24,8 @@ python verify/check_cycle.py data/counterexamples/*.json        # square-free Ha
 python verify/check_base_pair.py data/base_pairs/*.json         # base pairs for the lifting theorem
 python verify/check_decomposition.py data/decompositions/Q8.json
 python verify/check_cycle.py data/two_factors/*.json            # square-free 2-factors, n = 8, 9, 10
+python verify/check_lifting.py data/base_pairs/Q8.json 20       # re-implements Theorem 2 from the note and lifts up to Q_20
+python verify/check_formula.py 7 results/certificates/cnf_Q7_nosym.cnf   # the certified formula is exactly F_7
 ```
 
 ## Reproduce
@@ -48,6 +50,7 @@ hypercube_squares/   search, construction and checking code (python -m hypercube
   pairs.py           base pairs for the lifting theorem
   construction.py    Lifting theorem: from Q_n to Q_(n+3)
   decompose.py       square-free Hamiltonian decompositions
+  hampaths.py        square-free Hamiltonian paths (SAT; DRAT certificates)
   symmetric.py       square-free cycles with a prescribed symmetry
 verify/              standalone checkers (standard library only)
 data/

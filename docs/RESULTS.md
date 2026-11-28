@@ -71,6 +71,14 @@ Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Exp
 - **Found by** `hypercube_squares/decompose.py --n 8`: 29 connectivity cuts, 99 s.
 - **Verified** by `verify/check_decomposition.py` (standard library only): every cycle is Hamiltonian and square-free, and together they cover all 1024 edges exactly once.
 
+## Square-free Hamiltonian paths
+
+| n | Square-free Hamiltonian path? | Evidence |
+|---|---|---|
+| 3–6 | **no** | Not even one path plus disjoint cycles: formula of `hypercube_squares/hampaths.py` (no symmetry breaking) is UNSAT; DRAT proofs checked by drat-trim and cake_lpr |
+| 7 | open | kissat and CaDiCaL ran ~1 h (2 cores) without finishing |
+| ≥ 8 | **yes** | Delete any edge of a square-free Hamiltonian cycle |
+
 ## Minimum number of inscribed squares
 
 Over all Hamiltonian cycles of \(Q_n\):
