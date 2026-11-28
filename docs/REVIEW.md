@@ -9,10 +9,12 @@ The proof has three parts. Each can be checked on its own, and each is listed wi
 | Part | Type | Where |
 |---|---|---|
 | A. No square-free 2-factor for \(n \le 7\) | computer, certified | [CERTIFICATES.md](CERTIFICATES.md), `hypercube_squares/cnf.py` |
-| B. Lifting theorem: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper | [paper/note.pdf](../paper/note.pdf), §2 |
-| C. Base pairs for \(n = 8, 9, 10\) | finite data | `data/base_pairs/*.json` |
+| B. Lifting theorem: base pair in \(Q_n\) ⇒ base pair in \(Q_{n+3}\) | proof on paper, **formally verified in Lean** | [paper/note.pdf](../paper/note.pdf), §2; [`lean/`](../lean) |
+| C. Base pairs for \(n = 8, 9, 10\) | finite data, **checked by the Lean kernel** | `data/base_pairs/*.json`; [`lean/`](../lean) |
 
 B and C together give every \(n \ge 8\), since every \(n \ge 8\) is 8, 9 or 10 plus a multiple of 3.
+
+**B and C are formally verified.** [`lean/`](../lean) proves in Lean 4 with Mathlib that for every n ≥ 8, \(Q_n\) has a Hamiltonian cycle (Mathlib's `Walk.IsHamiltonianCycle`) with no opposite pair of a 2-face among its edges. It uses only the standard axioms (no `sorry`, no `native_decide`); the base pairs are checked by the kernel. To trust it you only need the statement in [`lean/README.md`](../lean/README.md) and the definitions of `cube` and `flip`. The checklist below is for reading the paper proof.
 
 ## 0. Definitions
 
@@ -75,4 +77,4 @@ Hashes are in [CERTIFICATES.md](CERTIFICATES.md).
 ## Known limits
 
 - Part A relies on the correctness of kissat's output **as checked by drat-trim**, and on the formula being right (step A).
-- Part B was written with the help of an AI assistant and **has not yet been reviewed by an independent mathematician**. This guide exists for that review.
+- Part B was written with the help of an AI assistant and **has not yet been reviewed by an independent mathematician**. Its correctness, together with part C, is established by the Lean proof in [`lean/`](../lean); a human reading of the paper proof is still welcome, and this guide exists for it.

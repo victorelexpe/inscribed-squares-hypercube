@@ -9,3 +9,4 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.out
 .DS_Store
+lean/.lake/
