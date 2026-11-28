@@ -8,7 +8,7 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 
 | n | Conjecture | Evidence |
 |---|---|---|
-| 2–7 | **true** (for n = 7 the original proof has a gap; our certificate is the first complete proof) | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
+| 2–7 | **true** (for n = 7 the original proof has a gap, first pointed out in [Caleshu/math-conjectures](https://github.com/Caleshu/math-conjectures); our certificate settles it) | Even stronger: no 2-factor of \(Q_n\) is square-free. DRAT proofs verified by `drat-trim` for n = 3–7, with no symmetry-breaking assumption ([certificates](docs/CERTIFICATES.md)) |
 | **≥ 8** | **false** | The lifting theorem (Theorem 2 of the note) lifts a *base pair* from \(Q_n\) to \(Q_{n+3}\) (proof in [the note](paper/note.pdf)); base pairs for n = 8, 9, 10 in [`data/base_pairs/`](data/base_pairs). **Formally verified in Lean 4 + Mathlib for every n ≥ 8** ([`lean/`](lean)) |
 
 Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles**.
