@@ -75,8 +75,9 @@ Square-free 2-factors **exist** for n = 8, 9 and 10, with 6, 4 and 7 cycles. Exp
 
 | n | Square-free Hamiltonian path? | Evidence |
 |---|---|---|
+| 2 | **no** | A Hamiltonian path of \(Q_2\) has 3 edges, two of them opposite |
 | 3–6 | **no** | Not even one path plus disjoint cycles: formula of `hypercube_squares/hampaths.py` (no symmetry breaking) is UNSAT; DRAT proofs checked by drat-trim and cake_lpr |
-| 7 | open | kissat and CaDiCaL ran ~1 h (2 cores) without finishing |
+| 7 | **no** | Same, no symmetry breaking: kissat UNSAT in 71 min (seed 4 of 6 in parallel), binary DRAT proof 4.1 GB verified by drat-trim (53 min) and, as LRAT (11.5 GB), by cake_lpr (10 min). Formula checked by `verify/check_path_formula.py`. Hashes in [CERTIFICATES.md](CERTIFICATES.md) |
 | ≥ 8 | **yes** | Delete any edge of a square-free Hamiltonian cycle |
 
 ## Minimum number of inscribed squares

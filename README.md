@@ -26,6 +26,7 @@ python verify/check_decomposition.py data/decompositions/Q8.json
 python verify/check_cycle.py data/two_factors/*.json            # square-free 2-factors, n = 8, 9, 10
 python verify/check_lifting.py data/base_pairs/Q8.json 20       # re-implements Theorem 2 from the note and lifts up to Q_20
 python verify/check_formula.py 7 results/certificates/cnf_Q7_nosym.cnf   # the certified formula is exactly F_7
+python verify/check_path_formula.py 7 results/paths_Q7.cnf          # every square-free Hamiltonian path satisfies the path formula
 ```
 
 ## Reproduce

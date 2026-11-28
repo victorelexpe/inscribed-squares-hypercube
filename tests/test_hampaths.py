@@ -37,3 +37,27 @@ def test_encoding_finds_plain_hamiltonian_paths(n):
 @pytest.mark.parametrize("n", [3, 4, 5, 6])
 def test_no_square_free_hamiltonian_path_for_small_n(n):
     assert hampaths.solve(n, fix_start=False)["status"] == "UNSAT"
+
+
+def _run_checker(tmp_path, n, clauses, nvars):
+    import subprocess
+    f = tmp_path / "f.cnf"
+    f.write_text(f"p cnf {nvars} {len(clauses)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in clauses))
+    checker = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "verify", "check_path_formula.py")
+    return subprocess.run([sys.executable, "-I", checker, str(n), str(f)], capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("n", [3, 4])
+def test_path_formula_checker_accepts_generated_formula(tmp_path, n):
+    F = hampaths.PathCNF(n)
+    r = _run_checker(tmp_path, n, F.clauses, F.top)
+    assert r.returncode == 0 and r.stdout.startswith("OK"), r.stdout
+
+
+def test_path_formula_checker_rejects_overconstrained_formulas(tmp_path):
+    F = hampaths.PathCNF(4)
+    forbid_end = F.clauses + [[-F.apex[5]]]                  # vertex 5 may not be an end
+    adjacent = F.clauses + [[-F.edge(0, 1), -F.edge(0, 2)]]  # two adjacent edges, not opposite
+    for bad in (forbid_end, adjacent):
+        r = _run_checker(tmp_path, 4, bad, F.top)
+        assert r.returncode == 1 and r.stdout.startswith("FAIL"), r.stdout

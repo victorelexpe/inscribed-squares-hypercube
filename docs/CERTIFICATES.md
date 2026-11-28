@@ -42,11 +42,34 @@ All five (n = 3..7) give `s VERIFIED UNSAT`.
 | 6 | 2144 | < 0.1 s | `3a925b499d1b599dbf39dd5d040e22f1bcda9f8ad7e6b6d38f3e3ba1311a2e3d` | `9b4f719f2c84fc0cd3f7a407e05217f35ebc16781367bf8401fec48faaa88993` |
 | 7 | 6720 | 95 s | `51e57e09fc29bb7f193f14470796c6f28823d88ea9b3a304894aaa5c38e681cd` | `99fb598ad1f4604566aa3b43eeddcafd3c780a6773fc954e03760c24a291325a` |
 
-Square-free Hamiltonian paths, n = 3..6 (`python -m hypercube_squares.hampaths --n N --certify`, no symmetry breaking; kissat UNSAT in < 1 s, DRAT verified by drat-trim and cake_lpr). Formula `results/paths_QN.cnf`:
+### Square-free Hamiltonian paths, n = 3..7
+
+No symmetry breaking (no end is fixed). Formula `results/paths_QN.cnf`, checked by `verify/check_path_formula.py N results/paths_QN.cnf`: every square-free Hamiltonian path satisfies it, so its unsatisfiability proves there is none.
+
 - n = 3: `b803e13e5ea9a25c952c4f6f6b4c606b297cb94a886764e8e67eb917d864b5f0`
 - n = 4: `372c4e3ec21a2c59108a5def3c66435dbaf71e409b3358934d029ea6a24f2087`
 - n = 5: `531960d1dfb611fc7bf0949e7246db6a89d425624c61b927065cce76f04d7f1c`
 - n = 6: `fb4dae62deb30fc27f84687884bdd679062f5dd008b45b3811459b6ce8c70a50`
+- n = 7: `956516ee59ba4b37b8254f6928752e446616f13f4b433de03531114e66b4b1cc` (832 variables, 10 301 clauses)
+
+For n = 3..6: `python -m hypercube_squares.hampaths --n N --certify`; kissat UNSAT in < 1 s, DRAT proofs verified by drat-trim and cake_lpr (x86-64 Linux).
+
+For n = 7 (MacBook Pro M1 Pro, 28-11-2026; kissat 4.0.4, drat-trim `2e3b2dc`, cake_lpr `033aad5` on ARM64 macOS):
+
+```bash
+python -m hypercube_squares.hampaths --n 7 --certify --binary-proof --seed 4
+# by hand, the same steps:
+kissat -q --seed=4 results/paths_Q7.cnf paths_Q7.drat                     # s UNSATISFIABLE, 4257 s
+drat-trim results/paths_Q7.cnf paths_Q7.drat -i -t 400000 -L paths_Q7.lrat  # s VERIFIED, 3193 s
+cake_lpr results/paths_Q7.cnf paths_Q7.lrat --CML_HEAP_SIZE=24000 --CML_STACK_SIZE=4000  # s VERIFIED UNSAT, 579 s
+```
+
+| File | Size | SHA-256 |
+|---|---|---|
+| binary DRAT proof (kissat, seed 4) | 4 064 128 739 bytes | `1e0045ae5679fcda011ae4b3eb2c04efe9faed7bf62ce5b54bd026f85821abb6` |
+| LRAT proof (drat-trim) | 11 461 686 811 bytes | `27c9c66308635a25dad11113e934fa8e5adedeeae4d7e06eeffe753ae2973924` |
+
+drat-trim: 21 554 537 of 47 329 037 lemmas and 10 174 of 10 301 clauses in the core. Six seeds (1–6) were run in parallel; seed 4 finished first and the others were stopped. With one end fixed at vertex 0 (valid by vertex-transitivity, `--fix-start`) seed 5 of eight finished in 1103 s, but the certificate above does not use it. The proofs are not attached to a release yet (4.1 GB). kissat is deterministic for a fixed version, seed and options, so the command above is expected to give the same proof; this has not been re-run.
 
 Counterexamples:
 - `data/counterexamples/Q8.json`: `b7c769a58995bbdf4f7b59d9fd7198e16328e7272c996efe0bd3b7919535b06d`

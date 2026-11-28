@@ -18,7 +18,8 @@ No symmetry breaking is used unless --fix-start is given.
 
 Usage:
     python -m hypercube_squares.hampaths --n 6 --certify
-    python -m hypercube_squares.hampaths --n 7 --solve
+    python -m hypercube_squares.hampaths --n 7 --certify --binary-proof --seed 4   # ~71 min, 4 GB proof
+    python -m hypercube_squares.hampaths --n 8 --solve
 """
 
 from __future__ import annotations
@@ -157,7 +158,12 @@ def solve(n: int, fix_start: bool):
                 s.add_clause(F.cut_clause(S)); cuts += 1
 
 
-def certify(n: int, fix_start: bool):
+def certify(n: int, fix_start: bool, seed: int | None = None, binary: bool = False):
+    """Write the formula, get a DRAT proof from kissat and check it with drat-trim.
+
+    For n = 7 use binary=True: the text proof would be several times larger
+    than the 4 GB binary one. The Q7 certificate came from seed 4.
+    """
     RESULTS_DIR.mkdir(exist_ok=True)
     stem = RESULTS_DIR / f"paths_Q{n}" if not fix_start else RESULTS_DIR / f"paths_Q{n}_fixstart"
     cnf, drat = stem.with_suffix(".cnf"), stem.with_suffix(".drat")
@@ -166,11 +172,15 @@ def certify(n: int, fix_start: bool):
     for tool in ("kissat", "drat-trim"):
         if not shutil.which(tool):
             raise SystemExit(f"{tool} not found on PATH")
+    cmd = ["kissat", "-q"] + ([] if binary else ["--no-binary"])
+    if seed is not None:
+        cmd.append(f"--seed={seed}")
     t = time.time()
-    r = subprocess.run(["kissat", "-q", "--no-binary", str(cnf), str(drat)], capture_output=True, text=True)
+    r = subprocess.run(cmd + [str(cnf), str(drat)], capture_output=True, text=True)
     status = [line for line in r.stdout.splitlines() if line.startswith("s ")]
     print(f"kissat: {status} in {time.time() - t:.1f}s")
-    r = subprocess.run(["drat-trim", str(cnf), str(drat)], capture_output=True, text=True)
+    mode = ["-i"] if binary else []
+    r = subprocess.run(["drat-trim", str(cnf), str(drat), *mode, "-t", "400000"], capture_output=True, text=True)
     print("drat-trim:", [line for line in r.stdout.splitlines() if line.startswith("s ")])
 
 
@@ -178,6 +188,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--n", type=int, required=True)
     p.add_argument("--fix-start", action="store_true", help="path starts at vertex 0 (vertex-transitivity)")
+    p.add_argument("--seed", type=int, help="kissat seed (with --certify)")
+    p.add_argument("--binary-proof", action="store_true", help="binary DRAT proof (with --certify)")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--solve", action="store_true")
     g.add_argument("--certify", action="store_true")
@@ -186,7 +198,7 @@ def main():
     if a.cnf:
         print(PathCNF(a.n, a.fix_start).dimacs(), end="")
     elif a.certify:
-        certify(a.n, a.fix_start)
+        certify(a.n, a.fix_start, a.seed, a.binary_proof)
     else:
         r = solve(a.n, a.fix_start)
         print(json.dumps({k: v for k, v in r.items() if k != "path"}))

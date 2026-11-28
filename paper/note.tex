@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We show that the conjecture fails for every $n \ge 8$. We give a construction that turns a suitable pair of edge-disjoint square-free Hamiltonian cycles of $Q_n$ into such a pair for $Q_{n+3}$, and we find the required pairs for $n = 8, 9, 10$ by a SAT search; they are certified by a short independent check. We also show that for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free, which strengthens the known positive cases; for $3 \le n \le 7$ this is certified by DRAT proofs.
+Sagols and Morales-Luna conjectured that every Hamiltonian cycle of the hypercube $Q_n$ contains two opposite edges of some $4$-cycle (an \emph{inscribed square}), and proved it for $n \le 7$. We show that the conjecture fails for every $n \ge 8$. We give a construction that turns a suitable pair of edge-disjoint square-free Hamiltonian cycles of $Q_n$ into such a pair for $Q_{n+3}$, and we find the required pairs for $n = 8, 9, 10$ by a SAT search; they are certified by a short independent check. We also show that for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free, which strengthens the known positive cases; for $3 \le n \le 7$ this is certified by DRAT proofs. The same threshold holds for Hamiltonian paths: $Q_n$ has a square-free Hamiltonian path if and only if $n \ge 8$.
 \end{abstract}
 
 \noindent\textbf{Keywords:} hypercube, Hamiltonian cycle, inscribed square, Gray code, SAT, DRAT.\\
@@ -44,7 +44,7 @@ The authors proved it for $n \le 7$ and remarked that computer experiments sugge
 Let $n \ge 2$. $Q_n$ has a square-free Hamiltonian cycle if and only if $n \ge 8$. Moreover, for $2 \le n \le 7$ no $2$-factor of $Q_n$ is square-free.
 \end{theorem}
 
-The ``only if'' part and its strengthening to $2$-factors are computational (Section~\ref{sec:small}). For the ``if'' part, the lifting theorem (Theorem~\ref{thm:lift}) lifts a \emph{base pair} (Definition~\ref{def:base}) from $Q_n$ to $Q_{n+3}$, and Section~\ref{sec:base} gives base pairs for $n = 8, 9, 10$. The contrast with $2$-factors is sharp: square-free $2$-factors exist for $n = 8, 9, 10$, so up to $n = 7$ connectivity plays no role, while from $n = 8$ on square-free cycles exist.
+The ``only if'' part and its strengthening to $2$-factors are computational (Section~\ref{sec:small}). For the ``if'' part, the lifting theorem (Theorem~\ref{thm:lift}) lifts a \emph{base pair} (Definition~\ref{def:base}) from $Q_n$ to $Q_{n+3}$, and Section~\ref{sec:base} gives base pairs for $n = 8, 9, 10$. The contrast with $2$-factors is sharp: square-free $2$-factors exist for $n = 8, 9, 10$, so up to $n = 7$ connectivity plays no role, while from $n = 8$ on square-free cycles exist. The threshold is the same for Hamiltonian paths (Theorem~\ref{thm:paths}).
 
 \section{From $n$ to $n+3$}
 
@@ -125,11 +125,21 @@ $n$ & clauses of $F_n$ & kissat time & DRAT proof \\ \hline
 \label{tab:cert}
 \end{table}
 
+\paragraph{Hamiltonian paths.}
+
+\begin{theorem}\label{thm:paths}
+Let $n \ge 2$. $Q_n$ has a square-free Hamiltonian path if and only if $n \ge 8$. Moreover, for $2 \le n \le 7$ no spanning subgraph of $Q_n$ made of one path and any number of disjoint cycles is square-free.
+\end{theorem}
+
+\begin{proof}
+For $n \ge 8$, deleting an edge from a square-free Hamiltonian cycle (Theorem~\ref{thm:main}) leaves a square-free Hamiltonian path. For $n = 2$, a Hamiltonian path of $Q_2$ has three edges, two of which are opposite. For $3 \le n \le 7$, the formula $P_n$ of \path{hypercube_squares/hampaths.py} has one variable per edge of $Q_n$ and one variable per vertex meaning ``this vertex is an end''. It requires that every vertex has degree exactly $2$, counting its end variable; that exactly two vertices are ends (at least two by direct clauses, at most two by a sequential counter with auxiliary variables); and, as in $F_n$, at most one edge of each opposite pair of every $2$-face. Every square-free spanning subgraph made of one path and disjoint cycles satisfies $P_n$, so it suffices that $P_n$ is unsatisfiable. Kissat proved this without symmetry breaking, and the DRAT proofs were verified by \texttt{drat-trim} and, after conversion to LRAT, by \texttt{cake\_lpr}. For $n \le 6$ this takes under a second. For $n = 7$ ($832$ variables, $10\,301$ clauses) we ran six seeds in parallel; the first to finish took $71$\,min and gave a binary DRAT proof of $4.1$\,GB, which \texttt{drat-trim} verified in $53$\,min (LRAT proof $11.5$\,GB, checked by \texttt{cake\_lpr} in $10$\,min). The standalone script \path{verify/check_path_formula.py} checks, independently of the generating code, that every square-free spanning subgraph made of one path and disjoint cycles satisfies the certified file, so its unsatisfiability proves the claim.
+\end{proof}
+
 \section{Method and reproducibility}\label{sec:method}
 
 The square-free Hamiltonian cycles used as starting points were found with $F_n$ plus connectivity added lazily: when the solver returns a $2$-factor with several cycles, for each cycle with vertex set $S$ we add the clause ``some edge between $S$ and $V \setminus S$ is chosen''. We used CaDiCaL~\cite{cadical} via PySAT~\cite{pysat}. For $n = 8, 9, 10$ this took $56$, $39$ and $50$ cuts, in $54$, $113$ and $148$\,s.
 
-Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15, kissat 4.0.4 and \texttt{drat-trim} at commit \texttt{2e3b2dc}; \texttt{cake\_lpr} at commit \texttt{033aad5} (x86-64 Linux). Code, data, certificates and file hashes are in the repository.
+Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.3, PySAT 1.9.dev25 (CaDiCaL 1.9.5), OR-Tools 9.15, kissat 4.0.4 and \texttt{drat-trim} at commit \texttt{2e3b2dc}; \texttt{cake\_lpr} at commit \texttt{033aad5} (x86-64 Linux; ARM64 macOS for the path certificate of $n = 7$). Code, data, certificates and file hashes are in the repository.
 
 \section{Open questions}
 
@@ -137,7 +147,6 @@ Computations ran on a MacBook Pro (Apple M1 Pro, macOS 26.6.2) with Python 3.14.
 \item Is there a human-readable proof that $Q_n$ has no square-free $2$-factor for $n \le 7$? For Hamiltonian cycles, \cite{SML} combine a parity theorem with a computed equi-independence number. For $2$-factors the SAT solver needs no connectivity argument, but the proof for $n = 7$ is large ($356$\,MB), and the unsatisfiable core reported by \texttt{drat-trim} contains $6660$ of the $6720$ clauses, so the solver's argument is far from local.
 \item What is the minimum number of inscribed squares over all Hamiltonian cycles of $Q_n$ for $n \le 7$? It is $6$, $12$ and $16$ for $n = 3, 4, 5$ (for $n = 5$ optimality is a CP-SAT result without a certificate); for $n = 6$ we found a Hamiltonian cycle with $18$ inscribed squares (\path{data/min_squares/Q6.json}).
 \item Does $Q_n$ have a decomposition into $n/2$ square-free Hamiltonian cycles for every even $n \ge 8$? It does for $n = 8$.
-\item Does $Q_7$ have a square-free Hamiltonian path? For $n \ge 8$, deleting an edge from a square-free Hamiltonian cycle gives one. For $3 \le n \le 6$ there is none, even allowing further disjoint cycles: the corresponding formulas (\path{hypercube_squares/hampaths.py}, no symmetry breaking) are unsatisfiable, with DRAT proofs checked by \texttt{drat-trim} and \texttt{cake\_lpr}.
 \end{enumerate}
 
 \paragraph{Acknowledgements.} The search code and parts of the arguments were developed with the help of an AI assistant (Claude, Anthropic). All results were checked as described above.
