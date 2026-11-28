@@ -5,7 +5,7 @@ authors:
   - family-names: "Elexpe Ahamri"
     given-names: "Victor Hasim"
     orcid: "https://orcid.org/0009-0004-5047-8720"
-doi: "10.5281/zenodo.24637639"
+doi: "10.5281/zenodo.24638273"
 date-released: 2026-11-28
 url: "https://github.com/victorelexpe/inscribed-squares-hypercube"
 license: MIT
@@ -17,7 +17,7 @@ preferred-citation:
     - family-names: "Elexpe Ahamri"
       given-names: "Victor Hasim"
       orcid: "https://orcid.org/0009-0004-5047-8720"
-  doi: "10.5281/zenodo.24637639"
+  doi: "10.5281/zenodo.24638273"
   year: 2026
   publisher:
     name: "Zenodo"

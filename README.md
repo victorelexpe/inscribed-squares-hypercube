@@ -13,7 +13,7 @@ Sagols and Morales-Luna ([arXiv:1009.3304](https://arxiv.org/abs/1009.3304)) con
 
 Also: \(Q_8\) **decomposes into 4 edge-disjoint square-free Hamiltonian cycles**.
 
-The note is [`paper/note.pdf`](paper/note.pdf), archived on Zenodo: [doi:10.5281/zenodo.24637639](https://doi.org/10.5281/zenodo.24637639). To check the proof, start with the [reviewer's guide](docs/REVIEW.md).
+The note is [`paper/note.pdf`](paper/note.pdf), archived on Zenodo: [doi:10.5281/zenodo.24638273](https://doi.org/10.5281/zenodo.24638273). To check the proof, start with the [reviewer's guide](docs/REVIEW.md).
 
 ## Verify
 
